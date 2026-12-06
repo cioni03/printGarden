@@ -44,6 +44,30 @@ const EN_FALLBACK = {
   exportJson: 'Export JSON', importJson: 'Import JSON', shortcuts: 'Shortcuts (?)',
   quickGuide: 'Quick guide', clearSheet: 'Clear sheet', language: 'Language',
   sheetReady: 'Sheet ready', sheetEmptyHint: 'Add text, a shape or drop an image here.',
+  chooseTemplate: 'Choose a template', addTextQuick: '+ Add text',
+  customSize: 'Custom dimensions', widthLabel: 'Width', heightLabel: 'Height',
+  exportPng: 'Export PNG', exportJpg: 'Export JPG',
+  searchFonts: 'Search Google Font…', replaceImage: 'Replace',
+  opacityLabel: 'Opacity', radiusLabel: 'Radius',
+  lock: 'Lock', unlock: 'Unlock', templates: 'Templates',
+  templatesTitle: 'Ready-made templates',
+  templatesSubtitle: 'Pick a template to import as a new page in the active project',
+  searchTemplates: 'Search templates…', loadingTemplates: 'Loading templates…',
+  noTemplatesFound: 'No templates found for this search.', useTemplate: '+ Use in new page',
+  cropTitle: 'Crop image', cropFree: 'Free', applyCrop: 'Apply crop',
+  lineHeightLabel: 'Line', alignLabel: 'Align', alignLeft: 'Align left', alignCenter: 'Align center', alignRight: 'Align right',
+  alignTop: 'Align top', alignMiddle: 'Align middle', alignBottom: 'Align bottom',
+  ctxCopy: 'Copy', ctxCut: 'Cut', ctxPaste: 'Paste', ctxSelectAll: 'Select all',
+  scSelectAll: 'Select all',
+  copyStyle: 'Copy style', pasteStyle: 'Paste style', scStyle: 'Copy / Paste style',
+  resetLineHeight: 'Reset to default (1.2)', toggleSidebar: 'Toggle projects panel',
+  layers: 'Layers', dockRight: 'Dock right', undockFloat: 'Float',
+  noLayers: 'No elements on this sheet yet.',
+  layerUp: 'Move layer up', layerDown: 'Move layer down',
+  toggleVisibility: 'Show / Hide layer',
+  newGroup: '+ Group', groupDefaultName: 'Group', renameLayer: 'Rename layer',
+  extractLayer: 'Move out of folder', dropOutHint: 'Drop here to move out of folder',
+  layersHint: '⌘/Shift+click to multi-select · Drag to reorder',
   hintDefault: 'Drag to select multiple items · Double-click text to edit',
   hintOne: 'Drag to move · Corner to resize · ⌫ delete',
   hintMulti: 'Drag to move together · ⌘G group · ⌫ delete',
@@ -68,7 +92,8 @@ const EN_FALLBACK = {
   welcomeStart: 'Start creating',
   shortcutsTitle: 'Keyboard shortcuts',
   scPrint: 'Print / Export PDF',
-  scPaste: 'Paste image or text',
+  scCopyPaste: 'Copy / Cut / Paste elements',
+  scPaste: 'Paste external image or text',
   scUndo: 'Undo / Redo',
   scDup: 'Duplicate selection',
   scGroup: 'Group / Ungroup',
@@ -96,6 +121,30 @@ const BUILTIN_I18N = {
     exportJson: 'Esporta JSON', importJson: 'Importa JSON', shortcuts: 'Scorciatoie (?)',
     quickGuide: 'Guida rapida', clearSheet: 'Svuota foglio', language: 'Lingua',
     sheetReady: 'Foglio pronto', sheetEmptyHint: 'Aggiungi un testo, una forma o trascina un’immagine qui sopra.',
+    chooseTemplate: 'Scegli un template', addTextQuick: '+ Aggiungi testo',
+    customSize: 'Dimensioni personalizzate', widthLabel: 'Larghezza', heightLabel: 'Altezza',
+    exportPng: 'Esporta PNG', exportJpg: 'Esporta JPG',
+    searchFonts: 'Cerca Google Font…', replaceImage: 'Sostituisci',
+    opacityLabel: 'Opacità', radiusLabel: 'Raggio',
+    lock: 'Blocca', unlock: 'Sblocca', templates: 'Template',
+    templatesTitle: 'Template pronti',
+    templatesSubtitle: 'Scegli un modello da importare come nuova pagina nel progetto attivo',
+    searchTemplates: 'Cerca template…', loadingTemplates: 'Caricamento template…',
+    noTemplatesFound: 'Nessun template trovato per questa ricerca.', useTemplate: '+ Usa in nuova pagina',
+    cropTitle: 'Ritaglia immagine', cropFree: 'Libero', applyCrop: 'Applica ritaglio',
+    lineHeightLabel: 'Interlinea', alignLabel: 'Allinea', alignLeft: 'Allinea a sinistra', alignCenter: 'Centra orizzontalmente', alignRight: 'Allinea a destra',
+    alignTop: 'Allinea in alto', alignMiddle: 'Centra verticalmente', alignBottom: 'Allinea in basso',
+    ctxCopy: 'Copia', ctxCut: 'Taglia', ctxPaste: 'Incolla', ctxSelectAll: 'Seleziona tutto',
+    scSelectAll: 'Seleziona tutto',
+    copyStyle: 'Copia stile', pasteStyle: 'Incolla stile', scStyle: 'Copia / Incolla stile',
+    resetLineHeight: 'Ripristina interlinea predefinita (1.2)', toggleSidebar: 'Mostra/nascondi progetti',
+    layers: 'Livelli', dockRight: 'Ancora a destra', undockFloat: 'Rendi flottante',
+    noLayers: 'Nessun elemento su questo foglio.',
+    layerUp: 'Sposta livello su', layerDown: 'Sposta livello giù',
+    toggleVisibility: 'Mostra / Nascondi livello',
+    newGroup: '+ Gruppo', groupDefaultName: 'Gruppo', renameLayer: 'Rinomina livello',
+    extractLayer: 'Porta fuori dalla cartella', dropOutHint: 'Rilascia qui per portare fuori dalla cartella',
+    layersHint: '⌘/Shift+clic multi-selezione · Trascina per spostare',
     hintDefault: 'Trascina per selezionare più elementi · Doppio click sul testo per scrivere',
     hintOne: 'Trascina per spostare · Angolo per ridimensionare · ⌫ elimina',
     hintMulti: 'Trascina per spostare insieme · ⌘G raggruppa · ⌫ elimina',
@@ -118,7 +167,7 @@ const BUILTIN_I18N = {
     welcomeBullet2: 'Allinea tutto facilmente con magnete, righelli in cm e raggruppamento.',
     welcomeBullet3: 'Stampa o esporta in PDF al millimetro, con salvataggio automatico locale.',
     welcomeStart: 'Inizia a creare', shortcutsTitle: 'Scorciatoie da tastiera',
-    scPrint: 'Stampa / Esporta PDF', scPaste: 'Incolla immagine o testo', scUndo: 'Annulla / Ripeti',
+    scPrint: 'Stampa / Esporta PDF', scCopyPaste: 'Copia / Taglia / Incolla elementi', scPaste: 'Incolla immagine o testo esterno', scUndo: 'Annulla / Ripeti',
     scDup: 'Duplica selezione', scGroup: 'Raggruppa / Separa',
     scNudge: 'Sposta di 1px (10px con Shift)', scShift: 'Proporzioni forme / sblocca foto / scatti 15°', scZoom: 'Zoom',
     pages: 'Pagine', addPage: '+ Pagina', pageLabel: 'Pag.', duplicatePage: 'Duplica pagina', deletePage: 'Elimina pagina',
@@ -133,6 +182,30 @@ const BUILTIN_I18N = {
     exportJson: 'Exporter JSON', importJson: 'Importer JSON', shortcuts: 'Raccourcis (?)',
     quickGuide: 'Guide rapide', clearSheet: 'Vider la feuille', language: 'Langue',
     sheetReady: 'Feuille prête', sheetEmptyHint: 'Ajoutez du texte, une forme ou déposez une image ici.',
+    chooseTemplate: 'Choisir un modèle', addTextQuick: '+ Ajouter du texte',
+    customSize: 'Dimensions personnalisées', widthLabel: 'Largeur', heightLabel: 'Hauteur',
+    exportPng: 'Exporter PNG', exportJpg: 'Exporter JPG',
+    searchFonts: 'Rechercher Google Font…', replaceImage: 'Remplacer',
+    opacityLabel: 'Opacité', radiusLabel: 'Rayon',
+    lock: 'Verrouiller', unlock: 'Déverrouiller', templates: 'Modèles',
+    templatesTitle: 'Modèles prêts',
+    templatesSubtitle: 'Choisissez un modèle à importer comme nouvelle page dans le projet actif',
+    searchTemplates: 'Rechercher un modèle…', loadingTemplates: 'Chargement des modèles…',
+    noTemplatesFound: 'Aucun modèle trouvé pour cette recherche.', useTemplate: '+ Utiliser dans une page',
+    cropTitle: 'Rogner l’image', cropFree: 'Libre', applyCrop: 'Appliquer le rognage',
+    lineHeightLabel: 'Interligne', alignLabel: 'Aligner', alignLeft: 'Aligner à gauche', alignCenter: 'Centrer horizontalement', alignRight: 'Aligner à droite',
+    alignTop: 'Aligner en haut', alignMiddle: 'Centrer verticalement', alignBottom: 'Aligner en bas',
+    ctxCopy: 'Copier', ctxCut: 'Couper', ctxPaste: 'Coller', ctxSelectAll: 'Tout sélectionner',
+    scSelectAll: 'Tout sélectionner',
+    copyStyle: 'Copier le style', pasteStyle: 'Coller le style', scStyle: 'Copier / Coller le style',
+    resetLineHeight: 'Réinitialiser l’interligne (1.2)', toggleSidebar: 'Afficher/masquer les projets',
+    layers: 'Calques', dockRight: 'Ancrer à droite', undockFloat: 'Flottant',
+    noLayers: 'Aucun élément sur cette feuille.',
+    layerUp: 'Monter le calque', layerDown: 'Descendre le calque',
+    toggleVisibility: 'Afficher / Masquer le calque',
+    newGroup: '+ Groupe', groupDefaultName: 'Groupe', renameLayer: 'Renommer le calque',
+    extractLayer: 'Sortir du dossier', dropOutHint: 'Déposez ici pour sortir du dossier',
+    layersHint: '⌘/Shift+clic multi-sélection · Glisser pour réorganiser',
     hintDefault: 'Glissez pour sélectionner plusieurs éléments · Double-clic pour éditer',
     hintOne: 'Glissez pour déplacer · Coin pour redimensionner · ⌫ supprimer',
     hintMulti: 'Glissez pour déplacer ensemble · ⌘G grouper · ⌫ supprimer',
@@ -155,7 +228,7 @@ const BUILTIN_I18N = {
     welcomeBullet2: 'Alignez facilement grâce à l’aimant, aux règles en cm et au groupement.',
     welcomeBullet3: 'Imprimez ou exportez en PDF au millimètre près, enregistré localement.',
     welcomeStart: 'Commencer', shortcutsTitle: 'Raccourcis clavier',
-    scPrint: 'Imprimer / Exporter PDF', scPaste: 'Coller image ou texte', scUndo: 'Annuler / Rétablir',
+    scPrint: 'Imprimer / Exporter PDF', scCopyPaste: 'Copier / Couper / Coller des éléments', scPaste: 'Coller image ou texte externe', scUndo: 'Annuler / Rétablir',
     scDup: 'Dupliquer la sélection', scGroup: 'Grouper / Dégrouper',
     scNudge: 'Déplacer de 1px (10px avec Shift)', scShift: 'Proportions formes / photo libre / 15°', scZoom: 'Zoom',
     pages: 'Pages', addPage: '+ Page', pageLabel: 'Page', duplicatePage: 'Dupliquer la page', deletePage: 'Supprimer la page',
@@ -170,6 +243,30 @@ const BUILTIN_I18N = {
     exportJson: 'Exportar JSON', importJson: 'Importar JSON', shortcuts: 'Atajos (?)',
     quickGuide: 'Guía rápida', clearSheet: 'Vaciar hoja', language: 'Idioma',
     sheetReady: 'Hoja lista', sheetEmptyHint: 'Añade texto, una forma o arrastra una imagen aquí.',
+    chooseTemplate: 'Elegir una plantilla', addTextQuick: '+ Añadir texto',
+    customSize: 'Dimensiones personalizadas', widthLabel: 'Ancho', heightLabel: 'Alto',
+    exportPng: 'Exportar PNG', exportJpg: 'Exportar JPG',
+    searchFonts: 'Buscar Google Font…', replaceImage: 'Reemplazar',
+    opacityLabel: 'Opacidad', radiusLabel: 'Radio',
+    lock: 'Bloquear', unlock: 'Desbloquear', templates: 'Plantillas',
+    templatesTitle: 'Plantillas listas',
+    templatesSubtitle: 'Elige una plantilla para importarla como nueva página en el proyecto activo',
+    searchTemplates: 'Buscar plantillas…', loadingTemplates: 'Cargando plantillas…',
+    noTemplatesFound: 'No se encontraron plantillas para esta búsqueda.', useTemplate: '+ Usar en nueva página',
+    cropTitle: 'Recortar imagen', cropFree: 'Libre', applyCrop: 'Aplicar recorte',
+    lineHeightLabel: 'Interlineado', alignLabel: 'Alinear', alignLeft: 'Alinear a la izquierda', alignCenter: 'Centrar horizontalmente', alignRight: 'Alinear a la derecha',
+    alignTop: 'Alinear arriba', alignMiddle: 'Centrar verticalmente', alignBottom: 'Alinear abajo',
+    ctxCopy: 'Copiar', ctxCut: 'Cortar', ctxPaste: 'Pegar', ctxSelectAll: 'Seleccionar todo',
+    scSelectAll: 'Seleccionar todo',
+    copyStyle: 'Copiar estilo', pasteStyle: 'Pegar estilo', scStyle: 'Copiar / Pegar estilo',
+    resetLineHeight: 'Restablecer interlineado (1.2)', toggleSidebar: 'Mostrar/ocultar proyectos',
+    layers: 'Capas', dockRight: 'Anclar a la derecha', undockFloat: 'Flotante',
+    noLayers: 'No hay elementos en esta hoja.',
+    layerUp: 'Subir capa', layerDown: 'Bajar capa',
+    toggleVisibility: 'Mostrar / Ocultar capa',
+    newGroup: '+ Grupo', groupDefaultName: 'Grupo', renameLayer: 'Renombrar capa',
+    extractLayer: 'Sacar de la carpeta', dropOutHint: 'Suelta aquí para sacar de la carpeta',
+    layersHint: '⌘/Shift+clic multiselección · Arrastra para mover',
     hintDefault: 'Arrastra para seleccionar varios elementos · Doble clic para editar texto',
     hintOne: 'Arrastra para mover · Esquina para redimensionar · ⌫ eliminar',
     hintMulti: 'Arrastra para mover juntos · ⌘G agrupar · ⌫ eliminar',
@@ -192,7 +289,7 @@ const BUILTIN_I18N = {
     welcomeBullet2: 'Alinea fácilmente con imán, reglas en cm y agrupación.',
     welcomeBullet3: 'Imprime o exporta a PDF al milímetro, guardado localmente en tu navegador.',
     welcomeStart: 'Empezar a crear', shortcutsTitle: 'Atajos de teclado',
-    scPrint: 'Imprimir / Exportar PDF', scPaste: 'Pegar imagen o texto', scUndo: 'Deshacer / Rehacer',
+    scPrint: 'Imprimir / Exportar PDF', scCopyPaste: 'Copiar / Cortar / Pegar elementos', scPaste: 'Pegar imagen o texto externo', scUndo: 'Deshacer / Rehacer',
     scDup: 'Duplicar selección', scGroup: 'Agrupar / Separar',
     scNudge: 'Mover 1px (10px con Shift)', scShift: 'Proporción formas / foto libre / 15°', scZoom: 'Zoom',
     pages: 'Páginas', addPage: '+ Página', pageLabel: 'Pág.', duplicatePage: 'Duplicar página', deletePage: 'Eliminar página',
@@ -355,6 +452,7 @@ function printGardenApp() {
     camera: { x: 0, y: 0, z: 0.75 },
     showGrid: false,
     showMargins: true,
+    marginMm: 6,
     showRulers: true,
     snapEnabled: true,
     snapLines: { v: null, h: null },
@@ -362,6 +460,7 @@ function printGardenApp() {
 
     /* --- interazione --- */
     selection: [],
+    hoveredItemId: null,
     editingId: null,
     drag: null,
     spaceDown: false,
@@ -416,6 +515,26 @@ function printGardenApp() {
     cropBox: null,
     _cropDrag: null,
     toasts: [],
+    contextMenu: null,
+    copiedStyle: null,
+    sidebarOpen: typeof window !== 'undefined' ? window.innerWidth >= 640 : true,
+    layersOpen: false,
+    layersDocked: false,
+    layersPos: { x: null, y: 76 },
+    layersSize: { w: 276, h: 390 },
+    _layersDrag: null,
+    _layersResize: null,
+    groupMeta: {},
+    layerDrag: null,
+    layerDropTarget: null,
+    editingLayerKey: null,
+    editingLayerName: '',
+    _lastLayerClickId: null,
+    clipboard: [],
+    _clipboardOrigin: null,
+    _clipboardPasteCount: 0,
+    _clipboardPreferInternal: false,
+    _justCopiedAt: 0,
     _toolbarSize: { w: 320, h: 88 },
     _viewportTick: 0,
 
@@ -474,14 +593,16 @@ function printGardenApp() {
       try {
         if (!localStorage.getItem('printgarden_onboarded') && !localStorage.getItem('postery_onboarded')) this.onboarding = true;
       } catch (_) {}
+      await this.initI18n();
       await this.loadLocal();
-      this.initI18n();
       this.updatePrintStyle();
 
+      window.addEventListener('copy', e => this.onCopy(e));
+      window.addEventListener('cut', e => this.onCut(e));
       window.addEventListener('paste', e => this.onPaste(e));
       window.addEventListener('keydown', e => this.onKey(e));
       window.addEventListener('keyup', e => { if (e.code === 'Space') this.spaceDown = false; });
-      window.addEventListener('blur', () => { this.cancelGesture(); this.spaceDown = false; });
+      window.addEventListener('blur', () => { this.cancelGesture(); this.spaceDown = false; this._clipboardPreferInternal = false; });
       window.addEventListener('resize', () => { this._viewportTick++; });
       window.addEventListener('pagehide', () => this.flushSave());
       window.addEventListener('beforeunload', e => {
@@ -758,9 +879,36 @@ function printGardenApp() {
     },
     initDefaultBoard() {
       const id = uid();
+      const samples = {
+        it: {
+          title: 'Offerta Speciale',
+          headline: 'OFFERTA SPECIALE\nFINO AL -30%',
+          body: 'Valido tutta la settimana in negozio su articoli selezionati.',
+          price: '€ 14,90',
+        },
+        fr: {
+          title: 'Offre Spéciale',
+          headline: 'OFFRE SPÉCIALE\nJUSQU’À -30%',
+          body: 'Valable toute la semaine en magasin sur une sélection d’articles.',
+          price: '14,90 €',
+        },
+        es: {
+          title: 'Oferta Especial',
+          headline: 'OFERTA ESPECIAL\nHASTA -30%',
+          body: 'Válido toda la semana en tienda en artículos seleccionados.',
+          price: '14,90 €',
+        },
+        en: {
+          title: 'Special Offer',
+          headline: 'SPECIAL OFFER\nUP TO 30% OFF',
+          body: 'Valid all week in store on selected items.',
+          price: '€ 14,90',
+        },
+      };
+      const smp = samples[this.lang] || samples.en;
       const b = {
         id,
-        title: 'Special Offer',
+        title: smp.title,
         formatId: 'a4',
         orientation: 'portrait',
         customW: 210,
@@ -771,7 +919,7 @@ function printGardenApp() {
           {
             id: uid(), type: 'text', variant: 'title',
             x: 75, y: 80, w: 644, h: 110, rotation: 0,
-            text: 'SPECIAL OFFER\nUP TO 30% OFF',
+            text: smp.headline,
             fontFamily: 'Fraunces', size: 46, color: '#254E3B',
             bgColor: 'transparent', borderRadius: 0, padding: 8,
             align: 'center', bold: true, italic: false, strike: false, lineHeight: 1.15,
@@ -779,7 +927,7 @@ function printGardenApp() {
           {
             id: uid(), type: 'text', variant: 'body',
             x: 110, y: 210, w: 574, h: 70, rotation: 0,
-            text: 'Valid all week in store on selected items.',
+            text: smp.body,
             fontFamily: 'Nunito Sans', size: 22, color: '#475569',
             bgColor: 'transparent', borderRadius: 0, padding: 6,
             align: 'center', bold: false, italic: false, strike: false, lineHeight: 1.35,
@@ -787,7 +935,7 @@ function printGardenApp() {
           {
             id: uid(), type: 'text', variant: 'price',
             x: 237, y: 340, w: 320, h: 120, rotation: -3,
-            text: '€ 14,90',
+            text: smp.price,
             fontFamily: 'Bebas Neue', size: 78, color: '#254E3B',
             bgColor: '#F8DF94', borderRadius: 24, padding: 18,
             align: 'center', bold: true, italic: false, strike: false, lineHeight: 1.05,
@@ -809,6 +957,7 @@ function printGardenApp() {
           customUnit: p.customUnit || 'mm',
           sheetBg: p.sheetBg || '#FFFFFF',
           showMargins: p.showMargins !== false,
+          marginMm: p.marginMm ?? 6,
           showRulers: p.showRulers !== false,
           showGrid: !!p.showGrid,
           guides: p.guides && Array.isArray(p.guides.v) ? p.guides : { v: [], h: [] },
@@ -827,6 +976,7 @@ function printGardenApp() {
         customUnit: b.customUnit || 'mm',
         sheetBg: b.sheetBg || '#FFFFFF',
         showMargins: b.showMargins !== false,
+        marginMm: b.marginMm ?? 6,
         showRulers: b.showRulers !== false,
         showGrid: !!b.showGrid,
         guides: b.guides || { v: [], h: [] },
@@ -846,11 +996,14 @@ function printGardenApp() {
       this.customUnit = p.customUnit || 'mm';
       this.sheetBg = p.sheetBg || '#FFFFFF';
       this.showMargins = p.showMargins !== false;
+      this.marginMm = p.marginMm ?? 6;
       this.showRulers = p.showRulers !== false;
       this.showGrid = !!p.showGrid;
       this.guides = JSON.parse(JSON.stringify(p.guides || { v: [], h: [] }));
+      this.groupMeta = JSON.parse(JSON.stringify(p.groupMeta || {}));
       this.items = JSON.parse(JSON.stringify(p.items || []));
       this.selection = [];
+      this.dragOverId = null;
       this.editingId = null;
       this._textEditStart = null;
       this.spellIssues = [];
@@ -879,9 +1032,11 @@ function printGardenApp() {
       p.customUnit = this.customUnit;
       p.sheetBg = this.sheetBg;
       p.showMargins = this.showMargins;
+      p.marginMm = this.marginMm;
       p.showRulers = this.showRulers;
       p.showGrid = this.showGrid;
       p.guides = JSON.parse(JSON.stringify(this.guides || { v: [], h: [] }));
+      p.groupMeta = JSON.parse(JSON.stringify(this.groupMeta || {}));
       p.items = JSON.parse(JSON.stringify(this.items));
     },
     syncActiveBoard() {
@@ -917,6 +1072,7 @@ function printGardenApp() {
         customUnit: this.customUnit,
         sheetBg: '#FFFFFF',
         showMargins: true,
+        marginMm: 6,
         showRulers: true,
         showGrid: false,
         guides: { v: [], h: [] },
@@ -1237,9 +1393,9 @@ function printGardenApp() {
       this.items.push(it);
       this.selection = [it.id];
       this.persist();
-      this.$nextTick(() => this.startTextEdit(it));
+      this.startTextEdit(it);
     },
-    addText() {
+    addText(atPos = null) {
       const w = Math.min(420, this.sheetPx().w * 0.75);
       const it = {
         id: uid(), type: 'text', variant: 'body',
@@ -1250,12 +1406,14 @@ function printGardenApp() {
         align: 'center', bold: false, italic: false, strike: false, lineHeight: 1.35,
       };
       this.fitTextBox(it);
-      const pos = this.centerPos(it.w, it.h);
+      const pos = (atPos && Number.isFinite(atPos.x) && Number.isFinite(atPos.y))
+        ? { x: Math.round(atPos.x), y: Math.round(atPos.y) }
+        : this.centerPos(it.w, it.h);
       it.x = pos.x; it.y = pos.y;
       this.items.push(it);
       this.selection = [it.id];
       this.persist();
-      this.$nextTick(() => this.startTextEdit(it));
+      this.startTextEdit(it);
     },
     addPrice() {
       const w = Math.min(260, this.sheetPx().w * 0.65);
@@ -1274,12 +1432,14 @@ function printGardenApp() {
       this.items.push(it);
       this.selection = [it.id];
       this.persist();
-      this.$nextTick(() => this.startTextEdit(it));
+      this.startTextEdit(it);
     },
-    addShape(kind) {
+    addShape(kind, atPos = null) {
       const wide = { pill: [180, 74], rect: [180, 130], badge: [170, 96], arrowRight: [160, 100], arrowLeft: [160, 100] };
       const [w, h] = wide[kind] || [140, 140];
-      const pos = this.centerPos(w, h);
+      const pos = (atPos && Number.isFinite(atPos.x) && Number.isFinite(atPos.y))
+        ? { x: Math.round(atPos.x), y: Math.round(atPos.y) }
+        : this.centerPos(w, h);
       const it = {
         id: uid(), type: 'shape', shape: kind,
         x: pos.x, y: pos.y, w, h, rotation: 0,
@@ -1290,9 +1450,11 @@ function printGardenApp() {
       this.selection = [it.id];
       this.persist();
     },
-    addEmoji(em) {
+    addEmoji(em, atPos = null) {
       const s = 72;
-      const pos = this.centerPos(s, s);
+      const pos = (atPos && Number.isFinite(atPos.x) && Number.isFinite(atPos.y))
+        ? { x: Math.round(atPos.x), y: Math.round(atPos.y) }
+        : this.centerPos(s, s);
       const it = {
         id: uid(), type: 'emoji', emoji: em,
         x: pos.x, y: pos.y, w: s, h: s, size: 58, rotation: 0,
@@ -1302,7 +1464,7 @@ function printGardenApp() {
       this.emojiOpen = false;
       this.persist();
     },
-    async addImageFromSrc(src) {
+    async addImageFromSrc(src, atPos = null) {
       try {
         const info = await imgInfo(src);
         const sheet = this.sheetPx();
@@ -1311,7 +1473,9 @@ function printGardenApp() {
         const scale = Math.min(1, maxW / info.w, maxH / info.h);
         const w = Math.max(40, Math.round(info.w * scale));
         const h = Math.max(40, Math.round(info.h * scale));
-        const pos = this.centerPos(w, h);
+        const pos = (atPos && Number.isFinite(atPos.x) && Number.isFinite(atPos.y))
+          ? { x: Math.round(atPos.x), y: Math.round(atPos.y) }
+          : this.centerPos(w, h);
         const it = {
           id: uid(), type: 'image', src,
           x: pos.x, y: pos.y, w, h, rotation: 0,
@@ -1327,7 +1491,9 @@ function printGardenApp() {
     onFileImage(e) {
       const files = [...(e.target.files || [])];
       e.target.value = '';
-      files.forEach(f => this.readImageFile(f));
+      const pos = this._pendingImagePos || null;
+      this._pendingImagePos = null;
+      files.forEach(f => this.readImageFile(f, pos));
     },
     triggerReplaceImage() {
       const sel = this.firstSelected();
@@ -1343,15 +1509,61 @@ function printGardenApp() {
       this._replaceTargetId = null;
       if (file && target && target.type === 'image') {
         this.replaceImageFromFile(target, file);
+      } else if (file && target && target.type === 'shape') {
+        this.setShapeImageFromFile(target, file);
       }
     },
     onDropOnImage(e, it) {
       this.dragOverId = null;
-      if (!it || it.type !== 'image') return;
+      if (!it || (it.type !== 'image' && it.type !== 'shape')) return;
       if (it.locked) { this.toast('Elemento bloccato', '🔒'); return; }
       const files = [...(e.dataTransfer?.files || [])];
       const imgFile = files.find(f => f.type.startsWith('image/'));
-      if (imgFile) this.replaceImageFromFile(it, imgFile);
+      if (!imgFile) return;
+      if (it.type === 'image') this.replaceImageFromFile(it, imgFile);
+      else this.setShapeImageFromFile(it, imgFile);
+    },
+    setShapeImageFromFile(it, file) {
+      if (!it || it.type !== 'shape' || !file || !file.type.startsWith('image/')) return;
+      const r = new FileReader();
+      r.onload = () => {
+        it.imageSrc = r.result;
+        if (!it.imageFit) it.imageFit = 'cover';
+        this.selection = [it.id];
+        this.persist();
+        this.toast('Immagine inserita nella forma', '🖼️');
+      };
+      r.readAsDataURL(file);
+    },
+    triggerShapeImage() {
+      const sel = this.firstSelected();
+      if (!sel || sel.type !== 'shape') return;
+      if (sel.locked) { this.toast('Elemento bloccato', '🔒'); return; }
+      this._replaceTargetId = sel.id;
+      this.$refs.fileReplaceImage?.click();
+    },
+    setShapeImageFit(mode) {
+      this.selectedItems().forEach(it => {
+        if (it.type === 'shape' && it.imageSrc && !it.locked) it.imageFit = mode;
+      });
+      this.persist();
+    },
+    clearShapeImage() {
+      this.selectedItems().forEach(it => {
+        if (it.type === 'shape' && !it.locked) {
+          delete it.imageSrc;
+          delete it.imageFit;
+        }
+      });
+      this.persist();
+    },
+    findShapeDropTarget(px, py, excludeIds = new Set()) {
+      for (let i = this.items.length - 1; i >= 0; i--) {
+        const s = this.items[i];
+        if (s.type !== 'shape' || s.hidden || s.locked || excludeIds.has(s.id)) continue;
+        if (px >= s.x && px <= s.x + s.w && py >= s.y && py <= s.y + s.h) return s;
+      }
+      return null;
     },
     replaceImageFromFile(it, file) {
       if (!it || !file || !file.type.startsWith('image/')) return;
@@ -1375,10 +1587,10 @@ function printGardenApp() {
       };
       r.readAsDataURL(file);
     },
-    readImageFile(file) {
+    readImageFile(file, atPos = null) {
       if (!file || !file.type.startsWith('image/')) return;
       const r = new FileReader();
-      r.onload = () => this.addImageFromSrc(r.result);
+      r.onload = () => this.addImageFromSrc(r.result, atPos);
       r.readAsDataURL(file);
     },
     onDrop(e) {
@@ -1388,8 +1600,131 @@ function printGardenApp() {
         else if (f.name.endsWith('.json')) this.importFile(f);
       }
     },
+    copySel(silent = false) {
+      const sel = this.selectedItems();
+      if (!sel.length) return false;
+      this.clipboard = JSON.parse(JSON.stringify(sel));
+      this._clipboardOrigin = {
+        boardId: this.activeBoardId,
+        pageId: this.pages[this.activePageIdx]?.id || null,
+      };
+      this._clipboardPasteCount = 0;
+      this._clipboardPreferInternal = true;
+      this._justCopiedAt = Date.now();
+      if (!silent) {
+        this.toast(sel.length === 1 ? 'Elemento copiato' : `${sel.length} elementi copiati`, '📋');
+      }
+      return true;
+    },
+    cutSel() {
+      const sel = this.selectedItems();
+      if (!sel.length) return false;
+      this.copySel(true);
+      const lockedIds = new Set(sel.filter(i => i.locked).map(i => i.id));
+      const removable = this.selection.filter(id => !lockedIds.has(id));
+      if (!removable.length) {
+        this.toast('Elemento bloccato (copiato negli appunti)', '🔒');
+        return true;
+      }
+      const s = new Set(removable);
+      this.items = this.items.filter(i => !s.has(i.id));
+      this.selection = this.selection.filter(id => lockedIds.has(id));
+      this.editingId = null;
+      this.persist();
+      this.toast(removable.length === 1 ? 'Elemento tagliato' : `${removable.length} elementi tagliati`, '✂️');
+      return true;
+    },
+    pasteItems(rawItems, origin = null) {
+      if (!Array.isArray(rawItems) || !rawItems.length) return false;
+      const sameTarget = origin
+        && origin.boardId === this.activeBoardId
+        && origin.pageId === (this.pages[this.activePageIdx]?.id || null);
+      this._clipboardPasteCount = sameTarget ? (this._clipboardPasteCount + 1) : 1;
+      const offset = sameTarget ? 18 * this._clipboardPasteCount : 0;
+      const sheet = this.sheetPx();
+      const gidMap = new Map();
+      const newIds = [];
+      for (const src of rawItems) {
+        const copy = JSON.parse(JSON.stringify(src));
+        copy.id = uid();
+        copy.locked = false;
+        if (copy.groupId) {
+          if (!gidMap.has(copy.groupId)) gidMap.set(copy.groupId, uid());
+          copy.groupId = gidMap.get(copy.groupId);
+        }
+        copy.x = (copy.x || 0) + offset;
+        copy.y = (copy.y || 0) + offset;
+        if (!sameTarget) {
+          copy.x = clamp(copy.x, 0, Math.max(0, sheet.w - (copy.w || 40)));
+          copy.y = clamp(copy.y, 0, Math.max(0, sheet.h - (copy.h || 40)));
+        }
+        if (copy.type === 'text' && copy.fontFamily) loadGoogleFont(copy.fontFamily);
+        this.items.push(copy);
+        newIds.push(copy.id);
+      }
+      this.selection = newIds;
+      this.persist();
+      this.toast(newIds.length === 1 ? 'Elemento incollato' : `${newIds.length} elementi incollati`, '📋');
+      return true;
+    },
+    _isTypingTarget() {
+      const active = document.activeElement;
+      return Boolean(this.editingId || active?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(active?.tagName));
+    },
+    onCopy(e) {
+      if (this._isTypingTarget() || !this.selection.length) return;
+      const recentlyCopied = (Date.now() - this._justCopiedAt) < 150;
+      if (!recentlyCopied) this.copySel(false);
+      if (e.clipboardData && this.clipboard.length) {
+        e.preventDefault();
+        try {
+          e.clipboardData.setData('application/x-printgarden-items', JSON.stringify({
+            origin: this._clipboardOrigin,
+            items: this.clipboard,
+          }));
+          const textSummary = this.clipboard
+            .filter(i => i.type === 'text' && i.text)
+            .map(i => i.text)
+            .join('\n');
+          e.clipboardData.setData('text/plain', textSummary);
+        } catch (_) {}
+      }
+    },
+    onCut(e) {
+      if (this._isTypingTarget()) return;
+      const recentlyCut = (Date.now() - this._justCopiedAt) < 150;
+      if (!recentlyCut) {
+        if (!this.selection.length) return;
+        this.cutSel();
+      }
+      if (e.clipboardData && this.clipboard.length) {
+        e.preventDefault();
+        try {
+          e.clipboardData.setData('application/x-printgarden-items', JSON.stringify({
+            origin: this._clipboardOrigin,
+            items: this.clipboard,
+          }));
+        } catch (_) {}
+      }
+    },
     onPaste(e) {
-      if (this.editingId || document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return;
+      if (this._isTypingTarget()) return;
+      const pgPayload = e.clipboardData?.getData('application/x-printgarden-items');
+      if (pgPayload) {
+        try {
+          const parsed = JSON.parse(pgPayload);
+          if (Array.isArray(parsed?.items) && parsed.items.length) {
+            e.preventDefault();
+            this.pasteItems(parsed.items, parsed.origin || this._clipboardOrigin);
+            return;
+          }
+        } catch (_) {}
+      }
+      if (this._clipboardPreferInternal && this.clipboard.length) {
+        e.preventDefault();
+        this.pasteItems(this.clipboard, this._clipboardOrigin);
+        return;
+      }
       const items = [...(e.clipboardData?.items || [])];
       for (const ci of items) {
         if (ci.type.startsWith('image/')) {
@@ -1415,6 +1750,11 @@ function printGardenApp() {
         this.items.push(it);
         this.selection = [it.id];
         this.persist();
+        return;
+      }
+      if (this.clipboard.length) {
+        e.preventDefault();
+        this.pasteItems(this.clipboard, this._clipboardOrigin);
       }
     },
 
@@ -1428,6 +1768,32 @@ function printGardenApp() {
       this.finishTextEdit();
       this.selection = [];
       this.fontOpen = false;
+      this.contextMenu = null;
+    },
+    selectAllItems() {
+      if (!this.items.length) return;
+      this.finishTextEdit();
+      this.selection = this.items.map(i => i.id);
+    },
+    openContextMenu(e, it = null) {
+      if (it && !this.sel(it.id)) {
+        this.finishTextEdit();
+        this.selection = this.expandSelectionWithGroups([it.id]);
+      }
+      const w = 224, h = 320;
+      const x = clamp(e.clientX, 8, window.innerWidth - w - 8);
+      const y = clamp(e.clientY, 8, window.innerHeight - h - 8);
+      const sheetPos = this.screenToSheet(e.clientX, e.clientY);
+      this.contextMenu = {
+        x, y,
+        sheetX: Math.round(sheetPos.x),
+        sheetY: Math.round(sheetPos.y),
+        sub: null,
+        hasItem: !!it || this.selection.length > 0,
+      };
+    },
+    closeContextMenu() {
+      this.contextMenu = null;
     },
     itemCls(it) {
       const selected = this.sel(it.id);
@@ -1437,9 +1803,11 @@ function printGardenApp() {
       ];
     },
     boxStyle(it, withOpacity = false) {
+      if (it.hidden) return 'display:none;';
       const rot = it.rotation ? `transform:rotate(${it.rotation}deg);` : '';
       const op = withOpacity ? this.opacityStyle(it) : '';
-      return `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;${rot}${op}`;
+      const rad = (it.type === 'emoji' && it.borderRadius) ? `border-radius:${it.borderRadius}px;overflow:hidden;` : '';
+      return `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px;${rot}${op}${rad}`;
     },
     opacityStyle(it) {
       return (it.opacity !== undefined && it.opacity < 1) ? `opacity:${it.opacity};` : '';
@@ -1480,7 +1848,13 @@ function printGardenApp() {
       const tw = this._toolbarSize.w;
       const th = this._toolbarSize.h;
       const stageRect = stage.getBoundingClientRect();
-      const left = clamp(stageRect.left + cx - tw / 2, 8, window.innerWidth - tw - 8);
+      const sidebarEl = document.querySelector('.tabs-sidebar');
+      const sidebarRect = sidebarEl ? sidebarEl.getBoundingClientRect() : null;
+      const minLeft = (sidebarRect && sidebarRect.width > 0 && (window.innerWidth - tw - 8) >= (sidebarRect.right + 8))
+        ? Math.round(sidebarRect.right + 8)
+        : 8;
+      const maxRight = window.innerWidth - tw - ((this.layersOpen && this.layersDocked) ? (this.layersSize.w + 12) : 8);
+      const left = clamp(stageRect.left + cx - tw / 2, minLeft, Math.max(minLeft, maxRight));
       let top = stageRect.top + topY - th - 40;
       if (top < stageRect.top + 8) top = stageRect.top + botY + 14;
       top = clamp(top, 56, window.innerHeight - th - 80);
@@ -1509,6 +1883,519 @@ function printGardenApp() {
           it.h = Math.round(it.size * 1.25);
         }
       });
+      this.persist();
+    },
+    setFontSize(val, commit = true) {
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n)) return;
+      const size = clamp(n, 8, 260);
+      this.selectedItems().forEach(it => {
+        if (it.type === 'text') {
+          it.size = size;
+          this.fitTextBox(it);
+        }
+      });
+      this.persist(commit);
+    },
+    setLineHeight(val, commit = true) {
+      const lh = clamp(parseFloat(val) || 1.2, 0.8, 2.5);
+      this.selectedItems().forEach(it => {
+        if (it.type === 'text') {
+          it.lineHeight = Math.round(lh * 10) / 10;
+          this.fitTextBox(it);
+        }
+      });
+      this.persist(commit);
+    },
+    copyStyleSel() {
+      const it = this.firstSelected();
+      if (!it) return false;
+      const styleByType = {
+        text: ['fontFamily', 'size', 'color', 'bgColor', 'borderRadius', 'padding', 'align', 'bold', 'italic', 'strike', 'lineHeight'],
+        shape: ['color', 'bgColor', 'strokeWidth', 'borderRadius', 'opacity'],
+        image: ['fit', 'radius', 'opacity', 'lockRatio'],
+        emoji: ['size', 'opacity'],
+      };
+      const keys = styleByType[it.type];
+      if (!keys) return false;
+      const data = {};
+      for (const k of keys) {
+        if (it[k] !== undefined) data[k] = it[k];
+      }
+      this.copiedStyle = { type: it.type, data };
+      this.toast(this.t('copyStyle'), '🎨');
+      return true;
+    },
+    pasteStyleSel() {
+      if (!this.copiedStyle || !this.selection.length) return false;
+      const { type, data } = this.copiedStyle;
+      let count = 0;
+      for (const it of this.selectedItems()) {
+        if (it.locked || it.type !== type) continue;
+        Object.assign(it, data);
+        if (it.type === 'text') {
+          if (it.fontFamily) loadGoogleFont(it.fontFamily);
+          this.fitTextBox(it);
+        } else if (it.type === 'emoji' && it.size) {
+          it.w = Math.round(it.size * 1.25);
+          it.h = Math.round(it.size * 1.25);
+        }
+        count++;
+      }
+      if (!count) {
+        this.toast('Seleziona un elemento dello stesso tipo', 'ℹ️');
+        return false;
+      }
+      this.persist();
+      this.toast(this.t('pasteStyle'), '🎨');
+      return true;
+    },
+    setImageRadius(val, commit = true) {
+      this.setItemRadius(val, commit);
+    },
+    setItemRadius(val, commit = true) {
+      const r = clamp(parseInt(val, 10) || 0, 0, 120);
+      this.selectedItems().forEach(it => {
+        if (it.type === 'image') it.radius = r;
+        else it.borderRadius = r;
+      });
+      this.persist(commit);
+    },
+    firstSelectedRadius() {
+      const it = this.firstSelected();
+      if (!it) return 0;
+      if (it.type === 'image') return it.radius || 0;
+      if (it.type === 'shape' && (it.shape || 'rect') === 'rect') return it.borderRadius ?? 12;
+      return it.borderRadius || 0;
+    },
+    layerNodes() {
+      const nodes = [];
+      const seenGroups = new Set();
+      let groupCounter = 0;
+      for (let i = this.items.length - 1; i >= 0; i--) {
+        const it = this.items[i];
+        if (!it.groupId) {
+          nodes.push({ key: 'i-' + it.id, kind: 'item', it, idx: i, depth: 0, groupId: null });
+          continue;
+        }
+        if (seenGroups.has(it.groupId)) continue;
+        seenGroups.add(it.groupId);
+        groupCounter++;
+        const gid = it.groupId;
+        const members = [];
+        for (let j = this.items.length - 1; j >= 0; j--) {
+          if (this.items[j].groupId === gid) members.push({ it: this.items[j], idx: j });
+        }
+        const meta = this.groupMeta[gid] || {};
+        nodes.push({
+          key: 'g-' + gid,
+          kind: 'group',
+          groupId: gid,
+          name: meta.name || `${this.t('groupDefaultName')} ${groupCounter}`,
+          collapsed: !!meta.collapsed,
+          members,
+          allHidden: members.length > 0 && members.every(m => m.it.hidden),
+          allLocked: members.length > 0 && members.every(m => m.it.locked),
+          allSelected: members.length > 0 && members.every(m => this.sel(m.it.id)),
+          depth: 0,
+        });
+        if (!meta.collapsed) {
+          for (const m of members) {
+            nodes.push({ key: 'i-' + m.it.id, kind: 'item', it: m.it, idx: m.idx, depth: 1, groupId: gid });
+          }
+        }
+      }
+      return nodes;
+    },
+    layerLabel(it) {
+      if (!it) return '';
+      if (it.layerName && it.layerName.trim()) return it.layerName.trim();
+      if (it.type === 'text') return (it.text || '').trim().split('\n')[0].slice(0, 26) || this.t('text');
+      if (it.type === 'image') return this.t('image');
+      if (it.type === 'emoji') return `${it.emoji || '⭐'} ${this.t('emoji')}`;
+      if (it.type === 'shape') return this.shapeLabel(it.shape);
+      return it.type;
+    },
+    selectLayer(e, it) {
+      if (!it) return;
+      this.finishTextEdit();
+      if (e.metaKey || e.ctrlKey) {
+        if (this.sel(it.id)) this.selection = this.selection.filter(id => id !== it.id);
+        else this.selection = [...this.selection, it.id];
+      } else if (e.shiftKey && this._lastLayerClickId) {
+        const visibleIds = this.layerNodes().filter(n => n.kind === 'item').map(n => n.it.id);
+        const a = visibleIds.indexOf(this._lastLayerClickId);
+        const b = visibleIds.indexOf(it.id);
+        if (a >= 0 && b >= 0) {
+          const [start, end] = a < b ? [a, b] : [b, a];
+          const range = visibleIds.slice(start, end + 1);
+          this.selection = [...new Set([...this.selection, ...range])];
+        } else {
+          this.selection = [it.id];
+        }
+      } else {
+        // Clic singolo su un livello (anche dentro una cartella): seleziona SOLO quell'elemento
+        this.selection = [it.id];
+      }
+      this._lastLayerClickId = it.id;
+    },
+    selectGroupLayer(e, gid) {
+      const ids = this.items.filter(i => i.groupId === gid).map(i => i.id);
+      if (!ids.length) return;
+      this.finishTextEdit();
+      if (e.metaKey || e.ctrlKey || e.shiftKey) {
+        const allIn = ids.every(id => this.sel(id));
+        if (allIn) this.selection = this.selection.filter(id => !ids.includes(id));
+        else this.selection = [...new Set([...this.selection, ...ids])];
+      } else {
+        this.selection = ids;
+      }
+      this._lastLayerClickId = ids[0] || null;
+    },
+    cleanupEmptyGroups() {
+      const activeGids = new Set(this.items.map(i => i.groupId).filter(Boolean));
+      const next = {};
+      for (const [gid, meta] of Object.entries(this.groupMeta || {})) {
+        if (activeGids.has(gid)) next[gid] = meta;
+      }
+      this.groupMeta = next;
+    },
+    extractFromGroup(it) {
+      if (!it || !it.groupId) return;
+      const gid = it.groupId;
+      const arr = this.items.map(x => {
+        if (x.id !== it.id) return x;
+        const copy = { ...x };
+        delete copy.groupId;
+        return copy;
+      });
+      // Sposta l'elemento estratto appena sopra la cartella da cui esce
+      const idx = arr.findIndex(x => x.id === it.id);
+      const [moved] = arr.splice(idx, 1);
+      const gIndices = arr.reduce((acc, x, i) => (x.groupId === gid ? [...acc, i] : acc), []);
+      const insertAt = gIndices.length ? (Math.max(...gIndices) + 1) : idx;
+      arr.splice(insertAt, 0, moved);
+      this.items = arr;
+      this.cleanupEmptyGroups();
+      this.persist();
+    },
+    extractSelectedFromGroup() {
+      const selIds = new Set(this.selection);
+      let changed = false;
+      this.items = this.items.map(x => {
+        if (!selIds.has(x.id) || !x.groupId) return x;
+        changed = true;
+        const copy = { ...x };
+        delete copy.groupId;
+        return copy;
+      });
+      if (!changed) return;
+      this.cleanupEmptyGroups();
+      this.persist();
+    },
+    toggleGroupCollapse(gid) {
+      const cur = this.groupMeta[gid] || {};
+      this.groupMeta = { ...this.groupMeta, [gid]: { ...cur, collapsed: !cur.collapsed } };
+      this.persist(false);
+    },
+    toggleGroupHidden(gid) {
+      const members = this.items.filter(i => i.groupId === gid);
+      const next = !members.every(i => i.hidden);
+      members.forEach(i => { i.hidden = next; });
+      if (next) this.selection = this.selection.filter(id => !members.some(m => m.id === id));
+      this.persist();
+    },
+    toggleGroupLock(gid) {
+      const members = this.items.filter(i => i.groupId === gid);
+      const next = !members.every(i => i.locked);
+      members.forEach(i => { i.locked = next; });
+      this.persist();
+    },
+    ungroupById(gid) {
+      this.items.forEach(i => { if (i.groupId === gid) delete i.groupId; });
+      if (this.groupMeta[gid]) {
+        const next = { ...this.groupMeta };
+        delete next[gid];
+        this.groupMeta = next;
+      }
+      this.persist();
+    },
+    createGroupFromLayers() {
+      const sel = this.selectedItems();
+      if (sel.length >= 2) {
+        this.createGroup();
+        return;
+      }
+      if (sel.length === 1) {
+        const gid = uid();
+        sel[0].groupId = gid;
+        this.groupMeta = { ...this.groupMeta, [gid]: { name: `${this.t('groupDefaultName')} ${Object.keys(this.groupMeta).length + 1}`, collapsed: false } };
+        this.persist();
+        return;
+      }
+      this.toast('Seleziona almeno un elemento', 'ℹ️');
+    },
+    startLayerRename(node) {
+      this.editingLayerKey = node.key;
+      this.editingLayerName = node.kind === 'group' ? node.name : this.layerLabel(node.it);
+      this.$nextTick(() => {
+        const el = document.getElementById('lyr-ren-' + node.key);
+        if (el) { el.focus(); el.select(); }
+      });
+    },
+    commitLayerRename(node) {
+      if (this.editingLayerKey !== node.key) return;
+      const val = (this.editingLayerName || '').trim();
+      this.editingLayerKey = null;
+      if (node.kind === 'group') {
+        const cur = this.groupMeta[node.groupId] || {};
+        this.groupMeta = { ...this.groupMeta, [node.groupId]: { ...cur, name: val || cur.name || this.t('groupDefaultName') } };
+      } else if (node.it) {
+        if (val) node.it.layerName = val;
+        else delete node.it.layerName;
+      }
+      this.persist();
+    },
+    cancelLayerRename() {
+      this.editingLayerKey = null;
+    },
+    onLayerDragStart(e, node) {
+      if (this.editingLayerKey) { e.preventDefault(); return; }
+      if (node.kind === 'group') {
+        this.layerDrag = { kind: 'group', groupId: node.groupId };
+      } else {
+        const ids = (this.sel(node.it.id) && this.selection.length > 1)
+          ? [...this.selection]
+          : [node.it.id];
+        this.layerDrag = { kind: 'item', id: node.it.id, ids };
+      }
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', node.key);
+      }
+    },
+    onLayerDragOver(e, targetNode) {
+      if (!this.layerDrag) return;
+      if (this.layerDrag.kind === 'item' && targetNode.kind === 'item' && this.layerDrag.ids.includes(targetNode.it.id)) return;
+      if (this.layerDrag.kind === 'group' && targetNode.kind === 'group' && this.layerDrag.groupId === targetNode.groupId) return;
+      if (this.layerDrag.kind === 'group' && targetNode.kind === 'item' && targetNode.groupId === this.layerDrag.groupId) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const rel = (e.clientY - rect.top) / Math.max(1, rect.height);
+      let pos = rel < 0.5 ? 'above' : 'below';
+      if (this.layerDrag.kind === 'item' && targetNode.kind === 'group') {
+        if (rel >= 0.25 && rel <= 0.75) pos = 'into';
+      }
+      this.layerDropTarget = { key: targetNode.key, pos };
+    },
+    onLayerDragOverRoot() {
+      if (!this.layerDrag) return;
+      this.layerDropTarget = { key: '__root__', pos: 'below' };
+    },
+    onLayerDropRoot() {
+      const drag = this.layerDrag;
+      this.layerDrag = null;
+      this.layerDropTarget = null;
+      if (!drag) return;
+      if (drag.kind === 'item') {
+        const idSet = new Set(drag.ids);
+        const moved = this.items.filter(x => idSet.has(x.id)).map(x => {
+          const copy = { ...x };
+          delete copy.groupId;
+          return copy;
+        });
+        const rest = this.items.filter(x => !idSet.has(x.id));
+        this.items = [...moved, ...rest];
+        this.cleanupEmptyGroups();
+        this.persist();
+      } else if (drag.kind === 'group') {
+        const moved = this.items.filter(x => x.groupId === drag.groupId);
+        const rest = this.items.filter(x => x.groupId !== drag.groupId);
+        this.items = [...moved, ...rest];
+        this.persist();
+      }
+    },
+    onLayerDrop(e, targetNode) {
+      const drag = this.layerDrag;
+      const drop = this.layerDropTarget;
+      this.layerDrag = null;
+      this.layerDropTarget = null;
+      if (!drag || !drop) return;
+
+      if (drag.kind === 'item') {
+        const idSet = new Set(drag.ids);
+        const movedRaw = this.items.filter(x => idSet.has(x.id));
+        if (!movedRaw.length) return;
+        const arr = this.items.filter(x => !idSet.has(x.id));
+
+        if (drop.pos === 'into' && targetNode.kind === 'group') {
+          const moved = movedRaw.map(x => ({ ...x, groupId: targetNode.groupId }));
+          const groupIndices = arr.reduce((acc, x, i) => (x.groupId === targetNode.groupId ? [...acc, i] : acc), []);
+          const insertAt = groupIndices.length ? (Math.max(...groupIndices) + 1) : arr.length;
+          arr.splice(insertAt, 0, ...moved);
+          this.items = arr;
+          this.cleanupEmptyGroups();
+          this.persist();
+          return;
+        }
+
+        if (targetNode.kind === 'item') {
+          const moved = movedRaw.map(x => {
+            const copy = { ...x };
+            if (targetNode.groupId) copy.groupId = targetNode.groupId;
+            else delete copy.groupId;
+            return copy;
+          });
+          const tIdx = arr.findIndex(x => x.id === targetNode.it.id);
+          if (tIdx < 0) return;
+          const insertAt = drop.pos === 'above' ? tIdx + 1 : tIdx;
+          arr.splice(insertAt, 0, ...moved);
+          this.items = arr;
+          this.cleanupEmptyGroups();
+          this.persist();
+          return;
+        }
+
+        if (targetNode.kind === 'group') {
+          const moved = movedRaw.map(x => {
+            const copy = { ...x };
+            delete copy.groupId;
+            return copy;
+          });
+          const groupIndices = arr.reduce((acc, x, i) => (x.groupId === targetNode.groupId ? [...acc, i] : acc), []);
+          if (!groupIndices.length) return;
+          const insertAt = drop.pos === 'above' ? (Math.max(...groupIndices) + 1) : Math.min(...groupIndices);
+          arr.splice(insertAt, 0, ...moved);
+          this.items = arr;
+          this.cleanupEmptyGroups();
+          this.persist();
+        }
+      } else if (drag.kind === 'group') {
+        const movedMembers = this.items.filter(x => x.groupId === drag.groupId);
+        if (!movedMembers.length) return;
+        const arr = this.items.filter(x => x.groupId !== drag.groupId);
+        let insertAt = arr.length;
+        if (targetNode.kind === 'item') {
+          const tIdx = arr.findIndex(x => x.id === targetNode.it.id);
+          if (tIdx >= 0) insertAt = drop.pos === 'above' ? tIdx + 1 : tIdx;
+        } else if (targetNode.kind === 'group') {
+          const gIdx = arr.reduce((acc, x, i) => (x.groupId === targetNode.groupId ? [...acc, i] : acc), []);
+          if (gIdx.length) insertAt = drop.pos === 'above' ? (Math.max(...gIdx) + 1) : Math.min(...gIdx);
+        }
+        arr.splice(insertAt, 0, ...movedMembers);
+        this.items = arr;
+        this.persist();
+      }
+    },
+    onLayerDragEnd() {
+      this.layerDrag = null;
+      this.layerDropTarget = null;
+    },
+    moveLayer(it, dir) {
+      const idx = this.items.findIndex(x => x.id === it.id);
+      if (idx < 0) return;
+      const target = idx + dir;
+      if (target < 0 || target >= this.items.length) return;
+      const copy = [...this.items];
+      const [item] = copy.splice(idx, 1);
+      copy.splice(target, 0, item);
+      this.items = copy;
+      this.persist();
+    },
+    toggleLayerHidden(it) {
+      it.hidden = !it.hidden;
+      if (it.hidden && this.sel(it.id)) {
+        this.selection = this.selection.filter(id => id !== it.id);
+      }
+      this.persist();
+    },
+    toggleLayerLock(it) {
+      it.locked = !it.locked;
+      this.persist();
+    },
+    deleteLayer(it) {
+      if (it.locked) {
+        this.toast('Elemento bloccato', '🔒');
+        return;
+      }
+      this.items = this.items.filter(x => x.id !== it.id);
+      this.selection = this.selection.filter(id => id !== it.id);
+      if (this.editingId === it.id) this.editingId = null;
+      this.cleanupEmptyGroups();
+      this.persist();
+    },
+    layersPanelStyle() {
+      void this._viewportTick;
+      const w = clamp(this.layersSize.w || 276, 230, Math.min(480, window.innerWidth - 24));
+      if (this.layersDocked) return `width:${Math.round(w)}px`;
+      const h = clamp(this.layersSize.h || 390, 200, Math.max(220, window.innerHeight - 90));
+      const x = this.layersPos.x === null ? Math.max(12, window.innerWidth - w - 16) : clamp(this.layersPos.x, 8, Math.max(8, window.innerWidth - w - 8));
+      const y = clamp(this.layersPos.y, 64, Math.max(64, window.innerHeight - h - 12));
+      return `left:${Math.round(x)}px;top:${Math.round(y)}px;width:${Math.round(w)}px;height:${Math.round(h)}px`;
+    },
+    startLayersDrag(e) {
+      if (this.layersDocked) return;
+      const w = this.layersSize.w || 276;
+      const curX = this.layersPos.x === null ? Math.max(12, window.innerWidth - w - 16) : this.layersPos.x;
+      this._layersDrag = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: curX,
+        origY: this.layersPos.y,
+      };
+    },
+    onLayersDragMove(e) {
+      if (this._layersResize && this._layersResize.pointerId === e.pointerId) {
+        const r = this._layersResize;
+        const dx = e.clientX - r.startX;
+        const dy = e.clientY - r.startY;
+        if (r.dir.includes('e')) this.layersSize.w = clamp(r.origW + dx, 230, Math.min(480, window.innerWidth - 24));
+        if (r.dir.includes('w')) this.layersSize.w = clamp(r.origW - dx, 230, Math.min(480, window.innerWidth - 24));
+        if (r.dir.includes('s')) this.layersSize.h = clamp(r.origH + dy, 200, Math.max(220, window.innerHeight - 90));
+        return;
+      }
+      const d = this._layersDrag;
+      if (!d || d.pointerId !== e.pointerId) return;
+      const w = this.layersSize.w || 276;
+      const h = this.layersSize.h || 390;
+      this.layersPos.x = clamp(d.origX + (e.clientX - d.startX), 8, Math.max(8, window.innerWidth - w - 8));
+      this.layersPos.y = clamp(d.origY + (e.clientY - d.startY), 64, Math.max(64, window.innerHeight - h - 12));
+    },
+    endLayersDrag(e) {
+      if (this._layersResize && (!e || this._layersResize.pointerId === e.pointerId)) this._layersResize = null;
+      if (!this._layersDrag) return;
+      if (!e || this._layersDrag.pointerId === e.pointerId) this._layersDrag = null;
+    },
+    startLayersResize(e, dir) {
+      this._layersResize = {
+        pointerId: e.pointerId,
+        dir,
+        startX: e.clientX,
+        startY: e.clientY,
+        origW: this.layersSize.w || 276,
+        origH: this.layersSize.h || 390,
+      };
+    },
+    alignSelected(mode) {
+      const sel = this.selectedItems().filter(i => !i.locked);
+      if (sel.length < 2) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const it of sel) {
+        minX = Math.min(minX, it.x);
+        minY = Math.min(minY, it.y);
+        maxX = Math.max(maxX, it.x + it.w);
+        maxY = Math.max(maxY, it.y + it.h);
+      }
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      for (const it of sel) {
+        if (mode === 'left') it.x = Math.round(minX);
+        else if (mode === 'centerX') it.x = Math.round(cx - it.w / 2);
+        else if (mode === 'right') it.x = Math.round(maxX - it.w);
+        else if (mode === 'top') it.y = Math.round(minY);
+        else if (mode === 'centerY') it.y = Math.round(cy - it.h / 2);
+        else if (mode === 'bottom') it.y = Math.round(maxY - it.h);
+      }
       this.persist();
     },
     applyColor(hex, commit = true) {
@@ -1734,6 +2621,33 @@ function printGardenApp() {
       this.selection = members.map(i => i.id);
       this.persist();
     },
+    hoveredGroupInfo() {
+      if (this.drag || !this.hoveredItemId) return null;
+      const hov = this.byId(this.hoveredItemId);
+      if (!hov || !hov.groupId) return null;
+      const gid = hov.groupId;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const it of this.items) {
+        if (it.groupId !== gid || it.hidden) continue;
+        minX = Math.min(minX, it.x);
+        minY = Math.min(minY, it.y);
+        maxX = Math.max(maxX, it.x + it.w);
+        maxY = Math.max(maxY, it.y + it.h);
+      }
+      if (!Number.isFinite(minX)) return null;
+      const seen = new Set();
+      let groupCounter = 0;
+      for (let i = this.items.length - 1; i >= 0; i--) {
+        const g = this.items[i].groupId;
+        if (!g || seen.has(g)) continue;
+        seen.add(g);
+        groupCounter++;
+        if (g === gid) break;
+      }
+      const meta = this.groupMeta[gid] || {};
+      const name = meta.name || `${this.t('groupDefaultName')} ${groupCounter}`;
+      return { groupId: gid, x: minX, y: minY, w: maxX - minX, h: maxY - minY, name };
+    },
     lockedGroups() {
       const map = new Map();
       for (const it of this.items) {
@@ -1902,10 +2816,18 @@ function printGardenApp() {
       this.editingId = it.id;
       this._textEditStart = { text: it.text, h: it.h };
       this.selection = [it.id];
-      this.$nextTick(() => {
-        if (this.editingId !== it.id) return;
+      const focusTa = () => {
+        if (this.editingId !== it.id) return false;
         const ta = document.getElementById('ta-' + it.id);
-        if (ta) { ta.focus(); ta.select(); }
+        if (ta) {
+          ta.focus({ preventScroll: true });
+          ta.select();
+          return document.activeElement === ta;
+        }
+        return false;
+      };
+      this.$nextTick(() => {
+        if (!focusTa()) requestAnimationFrame(() => focusTa());
       });
     },
     onTextInput(it) {
@@ -1958,12 +2880,14 @@ function printGardenApp() {
       this.onItemDown(e, it);
     },
     onStageDown(e) {
+      this.contextMenu = null;
       this.finishTextEdit();
       this.fontOpen = false;
       this.shapesOpen = false;
       this.emojiOpen = false;
       this.formatOpen = false;
 
+      if (e.button === 2) return;
       if (e.button === 1 || this.spaceDown) {
         this.deselect();
         this.drag = {
@@ -2010,6 +2934,8 @@ function printGardenApp() {
       return `left:${minX - pad}px;top:${minY - pad}px;width:${maxX - minX + pad * 2}px;height:${maxY - minY + pad * 2}px`;
     },
     onItemDown(e, it) {
+      this.contextMenu = null;
+      if (e.button === 2) return;
       if (this.editingId === it.id) return;
       this.finishTextEdit();
       if (e.shiftKey) {
@@ -2102,9 +3028,9 @@ function printGardenApp() {
     },
     snapTargets(excludeIds = new Set()) {
       const sheet = this.sheetPx();
-      const margin = 6 * MM_TO_PX;
-      const xTargets = [sheet.w / 2, margin, sheet.w - margin, ...(this.guides.v || [])];
-      const yTargets = [sheet.h / 2, margin, sheet.h - margin, ...(this.guides.h || [])];
+      const margin = this.showMargins ? Math.max(0, Number(this.marginMm) || 0) * MM_TO_PX : 0;
+      const xTargets = [0, sheet.w, sheet.w / 2, ...(margin > 0 ? [margin, sheet.w - margin] : []), ...(this.guides.v || [])];
+      const yTargets = [0, sheet.h, sheet.h / 2, ...(margin > 0 ? [margin, sheet.h - margin] : []), ...(this.guides.h || [])];
       for (const other of this.items) {
         if (excludeIds.has(other.id)) continue;
         xTargets.push(other.x, other.x + other.w / 2, other.x + other.w);
@@ -2142,6 +3068,9 @@ function printGardenApp() {
         if (!d.moved && Math.hypot(dx, dy) <= 2) return;
         d.moved = true;
         this.snapLines = { v: null, h: null };
+        const lockAxis = e.shiftKey ? (Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y') : null;
+        if (lockAxis === 'x') dy = 0;
+        else if (lockAxis === 'y') dx = 0;
 
         // Snap magnetico a centro foglio, margini, altri elementi, guide e griglia
         if (this.snapEnabled && d.origins.length) {
@@ -2160,36 +3089,40 @@ function printGardenApp() {
           const { xTargets, yTargets } = this.snapTargets(selIds);
 
           const thresh = 7 / this.camera.z;
-          let bestDx = null, bestDistX = thresh, snapV = null;
-          for (const t of xTargets) {
-            for (const edge of [minX, minX + grpW / 2, maxX]) {
-              const dist = Math.abs(edge - t);
-              if (dist < bestDistX) { bestDistX = dist; bestDx = t - edge; snapV = t; }
+          if (lockAxis !== 'y') {
+            let bestDx = null, bestDistX = thresh, snapV = null;
+            for (const t of xTargets) {
+              for (const edge of [minX, minX + grpW / 2, maxX]) {
+                const dist = Math.abs(edge - t);
+                if (dist < bestDistX) { bestDistX = dist; bestDx = t - edge; snapV = t; }
+              }
             }
-          }
-          if (bestDx !== null) {
-            dx += bestDx;
-            this.snapLines.v = snapV;
-          } else if (this.showGrid) {
-            const step = 5 * MM_TO_PX;
-            const snapped = Math.round(minX / step) * step;
-            if (Math.abs(snapped - minX) < thresh) dx += (snapped - minX);
+            if (bestDx !== null) {
+              dx += bestDx;
+              this.snapLines.v = snapV;
+            } else if (this.showGrid) {
+              const step = 5 * MM_TO_PX;
+              const snapped = Math.round(minX / step) * step;
+              if (Math.abs(snapped - minX) < thresh) dx += (snapped - minX);
+            }
           }
 
-          let bestDy = null, bestDistY = thresh, snapH = null;
-          for (const t of yTargets) {
-            for (const edge of [minY, minY + grpH / 2, maxY]) {
-              const dist = Math.abs(edge - t);
-              if (dist < bestDistY) { bestDistY = dist; bestDy = t - edge; snapH = t; }
+          if (lockAxis !== 'x') {
+            let bestDy = null, bestDistY = thresh, snapH = null;
+            for (const t of yTargets) {
+              for (const edge of [minY, minY + grpH / 2, maxY]) {
+                const dist = Math.abs(edge - t);
+                if (dist < bestDistY) { bestDistY = dist; bestDy = t - edge; snapH = t; }
+              }
             }
-          }
-          if (bestDy !== null) {
-            dy += bestDy;
-            this.snapLines.h = snapH;
-          } else if (this.showGrid) {
-            const step = 5 * MM_TO_PX;
-            const snapped = Math.round(minY / step) * step;
-            if (Math.abs(snapped - minY) < thresh) dy += (snapped - minY);
+            if (bestDy !== null) {
+              dy += bestDy;
+              this.snapLines.h = snapH;
+            } else if (this.showGrid) {
+              const step = 5 * MM_TO_PX;
+              const snapped = Math.round(minY / step) * step;
+              if (Math.abs(snapped - minY) < thresh) dy += (snapped - minY);
+            }
           }
         }
 
@@ -2199,6 +3132,16 @@ function printGardenApp() {
             it.x = Math.round(o.x + dx);
             it.y = Math.round(o.y + dy);
           }
+        }
+        if (d.origins.length === 1) {
+          const dragged = this.byId(d.origins[0].id);
+          if (dragged && dragged.type === 'image' && !dragged.groupId) {
+            this.dragOverId = this.findShapeDropTarget(p.x, p.y, new Set([dragged.id]))?.id || null;
+          } else {
+            this.dragOverId = null;
+          }
+        } else {
+          this.dragOverId = null;
         }
         if (this.pages.length > 1) {
           const w = this.screenToWorld(e.clientX, e.clientY);
@@ -2218,8 +3161,9 @@ function printGardenApp() {
         const minW = 28;
         const minH = 24;
 
+        const isCorner = ['nw', 'ne', 'sw', 'se'].includes(handle);
         // Ridimensionamento dai 4 bordi (senza modificare la dimensione del contenuto/testo)
-        if (handle !== 'se') {
+        if (!isCorner) {
           let nx = d.origX;
           let ny = d.origY;
           let nw = d.origW;
@@ -2310,8 +3254,12 @@ function printGardenApp() {
           return;
         }
 
-        let nw = Math.max(minW, d.origW + dx);
-        let nh = Math.max(minH, d.origH + dy);
+        const fromLeft = handle.includes('w');
+        const fromTop = handle.includes('n');
+        const anchorX = fromLeft ? (d.origX + d.origW) : d.origX;
+        const anchorY = fromTop ? (d.origY + d.origH) : d.origY;
+        let nw = Math.max(minW, fromLeft ? (d.origW - dx) : (d.origW + dx));
+        let nh = Math.max(minH, fromTop ? (d.origH - dy) : (d.origH + dy));
         const keepRatioImg = it.type === 'image' && ((it.lockRatio !== false) !== e.shiftKey) && it.aspect;
         const keepRatioShape = it.type === 'shape' && e.shiftKey && d.origH;
         const keepRatioEmoji = it.type === 'emoji';
@@ -2319,58 +3267,63 @@ function printGardenApp() {
         if (this.snapEnabled) {
           const { xTargets, yTargets } = this.snapTargets(new Set([it.id]));
           const thresh = 7 / this.camera.z;
-          const right = it.x + nw;
+          const edgeX = fromLeft ? (anchorX - nw) : (anchorX + nw);
           let bestX = null, distX = thresh;
           for (const t of xTargets) {
-            const dist = Math.abs(right - t);
+            const dist = Math.abs(edgeX - t);
             if (dist < distX) { distX = dist; bestX = t; }
           }
           if (bestX !== null) {
-            nw = Math.max(28, bestX - it.x);
-            this.snapLines.v = bestX;
+            const candW = fromLeft ? (anchorX - bestX) : (bestX - anchorX);
+            if (candW >= minW) { nw = candW; this.snapLines.v = bestX; }
           } else if (this.showGrid) {
             const step = 5 * MM_TO_PX;
-            const snapped = Math.round(right / step) * step;
-            if (Math.abs(snapped - right) < thresh) nw = Math.max(28, snapped - it.x);
+            const snapped = Math.round(edgeX / step) * step;
+            const candW = fromLeft ? (anchorX - snapped) : (snapped - anchorX);
+            if (Math.abs(snapped - edgeX) < thresh && candW >= minW) nw = candW;
           }
 
           if (!keepRatioImg && !keepRatioShape && !keepRatioEmoji) {
-            const bottom = it.y + nh;
+            const edgeY = fromTop ? (anchorY - nh) : (anchorY + nh);
             let bestY = null, distY = thresh;
             for (const t of yTargets) {
-              const dist = Math.abs(bottom - t);
+              const dist = Math.abs(edgeY - t);
               if (dist < distY) { distY = dist; bestY = t; }
             }
             if (bestY !== null) {
-              nh = Math.max(24, bestY - it.y);
-              this.snapLines.h = bestY;
+              const candH = fromTop ? (anchorY - bestY) : (bestY - anchorY);
+              if (candH >= minH) { nh = candH; this.snapLines.h = bestY; }
             } else if (this.showGrid) {
               const step = 5 * MM_TO_PX;
-              const snapped = Math.round(bottom / step) * step;
-              if (Math.abs(snapped - bottom) < thresh) nh = Math.max(24, snapped - it.y);
+              const snapped = Math.round(edgeY / step) * step;
+              const candH = fromTop ? (anchorY - snapped) : (snapped - anchorY);
+              if (Math.abs(snapped - edgeY) < thresh && candH >= minH) nh = candH;
             }
           }
         }
 
         if (keepRatioImg) {
-          nh = Math.max(24, Math.round(nw / it.aspect));
+          nh = Math.max(minH, Math.round(nw / it.aspect));
         } else if (keepRatioShape) {
           const ratio = d.origW / d.origH;
-          nh = Math.max(24, Math.round(nw / ratio));
+          nh = Math.max(minH, Math.round(nw / ratio));
         } else if (keepRatioEmoji) {
-          const side = Math.max(28, Math.max(nw, nh));
+          const side = Math.max(minW, Math.max(nw, nh));
           nw = side; nh = side;
           it.size = Math.round(side * 0.8);
-        } else if (it.type === 'text') {
-          const scale = Math.min(nw / Math.max(20, d.origW), nh / Math.max(20, d.origH));
-          it.size = clamp(Math.round((d.origSize || 20) * scale), 8, 260);
-          it.w = Math.round(nw);
-          it.h = Math.round(nh);
-          this.fitTextBox(it);
-          return;
         }
+
         it.w = Math.round(nw);
         it.h = Math.round(nh);
+        it.x = Math.round(fromLeft ? (anchorX - it.w) : anchorX);
+        it.y = Math.round(fromTop ? (anchorY - it.h) : anchorY);
+
+        if (it.type === 'text') {
+          const scale = Math.min(it.w / Math.max(20, d.origW), it.h / Math.max(20, d.origH));
+          it.size = clamp(Math.round((d.origSize || 20) * scale), 8, 260);
+          this.fitTextBox(it);
+          if (fromTop) it.y = Math.round(anchorY - it.h);
+        }
       } else if (d.type === 'group-resize') {
         this.snapLines = { v: null, h: null };
         const sx = (p.x - d.minX) / d.origW;
@@ -2447,10 +3400,25 @@ function printGardenApp() {
         const hover = this.pageAtWorld(w.x, w.y);
         if (hover !== null && hover !== this.activePageIdx) targetPage = hover;
       }
+      const dropShapeId = (drag.type === 'move' && drag.moved) ? this.dragOverId : null;
       this.drag = null;
       this._gestureSnapshot = null;
       this.dropTargetPageIdx = null;
+      this.dragOverId = null;
       this.snapLines = { v: null, h: null };
+      if (dropShapeId && drag.origins?.length === 1) {
+        const targetShape = this.byId(dropShapeId);
+        const draggedImg = this.byId(drag.origins[0].id);
+        if (targetShape && targetShape.type === 'shape' && !targetShape.locked && draggedImg && draggedImg.type === 'image') {
+          targetShape.imageSrc = draggedImg.src;
+          targetShape.imageFit = draggedImg.fit || 'cover';
+          this.items = this.items.filter(it => it.id !== draggedImg.id);
+          this.selection = [targetShape.id];
+          this.persist();
+          this.toast('Immagine inserita nella forma', '🖼️');
+          return;
+        }
+      }
       if (targetPage !== null && this.pages[targetPage]) {
         const srcOff = this.pageOffset(this.activePageIdx);
         const dstOff = this.pageOffset(targetPage);
@@ -2603,6 +3571,24 @@ function printGardenApp() {
       if (mod && !e.altKey && (key === 'z' || redoKey)) {
         e.preventDefault();
         if (e.shiftKey || redoKey) this.redo(); else this.undo();
+      } else if (mod && !e.altKey && !e.shiftKey && key === 'a') {
+        e.preventDefault();
+        this.selectAllItems();
+      } else if (mod && !e.altKey && e.shiftKey && key === 'c' && this.selection.length) {
+        e.preventDefault();
+        this.copyStyleSel();
+      } else if (mod && !e.altKey && e.shiftKey && key === 'v' && this.copiedStyle && this.selection.length) {
+        e.preventDefault();
+        this.pasteStyleSel();
+      } else if (mod && !e.altKey && !e.shiftKey && key === 'c' && this.selection.length) {
+        this.copySel();
+      } else if (mod && !e.altKey && !e.shiftKey && key === 'x' && this.selection.length) {
+        this.cutSel();
+      } else if (e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && key === 'v' && this.clipboard.length) {
+        if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')) {
+          e.preventDefault();
+          this.pasteItems(this.clipboard, this._clipboardOrigin);
+        }
       } else if (mod && e.key.toLowerCase() === 'd') {
         e.preventDefault();
         this.duplicateSel();
@@ -2616,6 +3602,7 @@ function printGardenApp() {
         e.preventDefault();
         this.deleteSel();
       } else if (e.key === 'Escape') {
+        this.contextMenu = null;
         this.deselect();
         this.spellOpen = false;
         this.formatOpen = false;
@@ -2772,6 +3759,7 @@ function printGardenApp() {
       });
 
       for (const it of this.items) {
+        if (it.hidden) continue;
         ctx.save();
         ctx.globalAlpha = it.opacity ?? 1;
         ctx.translate(it.x + it.w / 2, it.y + it.h / 2);
@@ -3052,18 +4040,19 @@ function printGardenApp() {
 <body class="h-full overflow-hidden bg-slate-100 font-sans text-slate-900 antialiased"
       x-data="printGardenApp()"
       @dragover.prevent @drop.prevent="if (!loading) onDrop($event)"
-      @pointermove.window="onTabPointerMove($event)"
-      @pointerup.window="onStageUp($event); if (tabDrag && tabDrag.pointerId === $event.pointerId) endBoardDrag()"
-      @pointercancel.window="cancelGesture($event); if (tabDrag && tabDrag.pointerId === $event.pointerId) endBoardDrag(true)"
+      @pointermove.window="onTabPointerMove($event); onLayersDragMove($event)"
+      @pointerup.window="onStageUp($event); endLayersDrag($event); if (tabDrag && tabDrag.pointerId === $event.pointerId) endBoardDrag()"
+      @pointercancel.window="cancelGesture($event); endLayersDrag($event); if (tabDrag && tabDrag.pointerId === $event.pointerId) endBoardDrag(true)"
       @keydown.escape.window="if (tabDrag) endBoardDrag(true)">
 
-<div x-show="loading" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-50" role="status">Caricamento di printGarden…</div>
+<div x-show="loading" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-50" role="status" x-text="t('loading')"></div>
 
 <!-- ==================== AREA DI LAVORO & FOGLIO FISICO ==================== -->
 <div x-ref="stage"
-     class="print-stage absolute inset-x-0 bottom-0 top-16 overflow-hidden touch-none select-none bg-slate-50"
+     class="print-stage absolute inset-x-0 bottom-0 overflow-hidden touch-none select-none bg-slate-50"
      :class="spaceDown ? 'cursor-grab' : ''"
      @pointerdown="onStageDown($event)"
+     @contextmenu.prevent="openContextMenu($event, null)"
      @pointermove.window="onStageMove($event)"
      @wheel.prevent="onWheel($event)">
 
@@ -3076,13 +4065,35 @@ function printGardenApp() {
            :style="`left:${pageOffset(pIdx).x}px;top:${pageOffset(pIdx).y}px;z-index:${pIdx === activePageIdx ? 50 : 1}`"
            @pointerdown="if (pIdx !== activePageIdx) activatePage(pIdx)">
 
-        <!-- Etichetta discreta sopra ogni foglio (visibile quando ci sono più pagine) -->
+        <!-- Etichetta discreta sopra ogni foglio (visibile quando ci sono più pagine; hover per duplicare/eliminare) -->
         <div x-show="pages.length > 1"
-             class="no-print absolute flex items-center justify-between text-[11px] font-bold select-none"
-             :style="`top:${(pIdx === activePageIdx && showRulers) ? -46 : -26}px;left:0;width:${pageOffset(pIdx).w}px`">
-          <span class="px-2 py-0.5 rounded-full transition"
-                :class="pIdx === activePageIdx ? 'bg-indigo-600 text-white' : 'bg-white/80 text-slate-500 border border-slate-200'"
-                x-text="t('pageLabel') + ' ' + (pIdx + 1) + ' · ' + pageShortFormat(pIdx === activePageIdx ? { formatId, orientation, customW, customH, customUnit } : pg)"></span>
+             class="no-print absolute flex items-center justify-between select-none pointer-events-none"
+             :style="`top:${(pIdx === activePageIdx && showRulers) ? -48 : -28}px;left:0;width:${pageOffset(pIdx).w}px`">
+          <div x-data="{ pageHover: false }"
+               @mouseenter="pageHover = true"
+               @mouseleave="pageHover = false"
+               @pointerdown.stop
+               class="page-pill pointer-events-auto"
+               :class="pIdx === activePageIdx ? 'is-active' : ''">
+            <span x-text="t('pageLabel') + ' ' + (pIdx + 1) + ' · ' + pageShortFormat(pIdx === activePageIdx ? { formatId, orientation, customW, customH, customUnit } : pg)"></span>
+            <div x-show="pageHover" class="page-pill-actions">
+              <button type="button"
+                      @click.stop="duplicatePage(pIdx)"
+                      class="page-pill-btn"
+                      :title="t('duplicatePage')"
+                      :aria-label="t('duplicatePage')">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <button type="button"
+                      x-show="pages.length > 1"
+                      @click.stop="deletePage(pIdx)"
+                      class="page-pill-btn page-pill-btn--delete"
+                      :title="t('deletePage')"
+                      :aria-label="t('deletePage')">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Righelli (solo sulla pagina attiva, quando attivi) -->
@@ -3118,11 +4129,13 @@ function printGardenApp() {
 
         <!-- LIVELLO FANTASMA FUORI DAI BORDI (mostra in trasparenza la parte fuori dal foglio, cliccabile per riportarla dentro) -->
         <template x-if="pIdx === activePageIdx">
-          <div class="no-print absolute inset-0 overflow-visible" style="z-index:0;opacity:0.28">
+          <div class="no-print absolute inset-0 overflow-visible" style="z-index:0;opacity:0.42">
             <template x-for="it in items" :key="'gh-'+it.id">
-              <div class="absolute select-none cursor-move"
+              <div :class="itemCls(it)"
+                   class="cursor-move"
                    :style="boxStyle(it)"
-                   @pointerdown.stop="onItemDown($event, it)">
+                   @pointerdown.stop="onItemDown($event, it)"
+                   @contextmenu.prevent.stop="openContextMenu($event, it)">
                 <template x-if="it.type === 'text'">
                   <div class="w-full h-full pointer-events-none whitespace-pre-wrap break-words overflow-hidden flex items-center"
                        :class="it.align === 'left' ? 'justify-start' : (it.align === 'right' ? 'justify-end' : 'justify-center')"
@@ -3136,27 +4149,70 @@ function printGardenApp() {
                   </div>
                 </template>
                 <template x-if="it.type === 'shape'">
-                  <div class="w-full h-full pointer-events-none">
+                  <div class="w-full h-full pointer-events-none relative">
                     <template x-if="['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                      <div class="w-full h-full"
+                      <div class="w-full h-full relative overflow-hidden"
                            :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
-                           :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color};background:${it.bgColor || 'transparent'}`"></div>
+                           :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}background:${it.bgColor || 'transparent'}`">
+                        <template x-if="it.imageSrc">
+                          <img :src="it.imageSrc" draggable="false" class="w-full h-full pointer-events-none" :style="`object-fit:${it.imageFit || 'cover'}`" alt="">
+                        </template>
+                        <div class="absolute inset-0 pointer-events-none"
+                             :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
+                             :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color}`"></div>
+                      </div>
                     </template>
                     <template x-if="!['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full overflow-visible">
-                        <path :d="shapePath(it.shape)"
-                              :fill="it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
-                              :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
-                              :stroke-width="it.strokeWidth ?? 3"
-                              stroke-linejoin="round"
-                              vector-effect="non-scaling-stroke"></path>
-                      </svg>
+                      <div class="w-full h-full relative">
+                        <template x-if="it.imageSrc">
+                          <div class="w-full h-full absolute inset-0">
+                            <svg width="0" height="0" class="absolute pointer-events-none">
+                              <defs>
+                                <clipPath :id="'sh-gh-clip-'+it.id" clipPathUnits="objectBoundingBox">
+                                  <path :d="shapePath(it.shape)" transform="scale(0.01, 0.01)"></path>
+                                </clipPath>
+                              </defs>
+                            </svg>
+                            <img :src="it.imageSrc" draggable="false" class="w-full h-full pointer-events-none"
+                                 :style="`object-fit:${it.imageFit || 'cover'};clip-path:url(#sh-gh-clip-${it.id})`" alt="">
+                          </div>
+                        </template>
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="relative w-full h-full overflow-visible">
+                          <path :d="shapePath(it.shape)"
+                                :fill="!it.imageSrc && it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
+                                :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
+                                :stroke-width="it.strokeWidth ?? 3"
+                                stroke-linejoin="round"
+                                vector-effect="non-scaling-stroke"></path>
+                        </svg>
+                      </div>
                     </template>
                   </div>
                 </template>
                 <template x-if="it.type === 'emoji'">
                   <div class="emoji-glyph w-full h-full flex items-center justify-center pointer-events-none"
                        :style="`font-size:${it.size}px`" x-text="it.emoji"></div>
+                </template>
+                <template x-if="sel(it.id) && editingId !== it.id && !it.locked">
+                  <div class="no-print">
+                    <div class="rotate-stem"></div>
+                    <div class="rotate-handle" title="Ruota (Shift per scatti da 15°)"
+                         @pointerdown.stop="onRotateDown($event, it)">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
+                    </div>
+                    <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nwse-resize pointer-events-auto"
+                         style="left:-7px;top:-7px;width:14px;height:14px"
+                         @pointerdown.stop="onResizeDown($event, it, 'nw')"></div>
+                    <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nesw-resize pointer-events-auto"
+                         style="right:-7px;top:-7px;width:14px;height:14px"
+                         @pointerdown.stop="onResizeDown($event, it, 'ne')"></div>
+                    <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nesw-resize pointer-events-auto"
+                         style="left:-7px;bottom:-7px;width:14px;height:14px"
+                         @pointerdown.stop="onResizeDown($event, it, 'sw')"></div>
+                    <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nwse-resize pointer-events-auto"
+                         style="right:-7px;bottom:-7px;width:14px;height:14px"
+                         @pointerdown.stop="onResizeDown($event, it, 'se')"></div>
+                  </div>
                 </template>
               </div>
             </template>
@@ -3171,9 +4227,10 @@ function printGardenApp() {
           <!-- Griglia di allineamento 10mm -->
           <div x-show="pIdx === activePageIdx ? showGrid : !!pg.showGrid" class="no-print sheet-grid absolute inset-0 pointer-events-none" :style="gridStyle()"></div>
 
-          <!-- Margini di sicurezza stampa (6mm) -->
-          <div x-show="pIdx === activePageIdx ? showMargins : pg.showMargins !== false" class="no-print sheet-safe-margin absolute pointer-events-none"
-               style="inset:6mm"></div>
+          <!-- Margini di sicurezza stampa -->
+          <div x-show="(pIdx === activePageIdx ? showMargins : pg.showMargins !== false) && (pIdx === activePageIdx ? marginMm : (pg.marginMm ?? 6)) > 0"
+               class="no-print sheet-safe-margin absolute pointer-events-none"
+               :style="`inset:${pIdx === activePageIdx ? marginMm : (pg.marginMm ?? 6)}mm`"></div>
 
           <!-- Guide magnetiche dinamiche (solo pagina attiva) -->
           <div x-show="pIdx === activePageIdx && snapLines.v !== null" class="no-print snap-line-v" :style="`left:${snapLines.v}px`"></div>
@@ -3213,13 +4270,22 @@ function printGardenApp() {
 
           <!-- Stato vuoto -->
           <div x-show="(pIdx === activePageIdx ? items.length : (pg.items || []).length) === 0" class="no-print absolute inset-0 grid place-items-center pointer-events-none p-8 text-center">
-            <div class="max-w-xs opacity-75">
-              <p class="font-display text-2xl text-slate-700" x-text="t('sheetReady')"></p>
-              <p class="mt-1.5 text-xs text-slate-500" x-text="t('sheetEmptyHint')"></p>
-              <button type="button" @pointerdown.stop @click.stop="openPresets()"
-                      class="mt-4 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-800 hover:bg-indigo-100 text-xs font-bold pointer-events-auto transition">
-                ✨ Scegli da un Template
-              </button>
+            <div class="empty-sheet-card">
+              <div class="empty-sheet-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <p class="font-display text-xl text-slate-900 leading-tight" x-text="t('sheetReady')"></p>
+              <p class="mt-1.5 text-xs text-slate-600 leading-relaxed" x-text="t('sheetEmptyHint')"></p>
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-2 pointer-events-auto">
+                <button type="button" @pointerdown.stop @click.stop="if (pIdx !== activePageIdx) activatePage(pIdx); addText()"
+                        class="empty-sheet-btn-primary"
+                        x-text="t('addTextQuick')"></button>
+                <button type="button" @pointerdown.stop @click.stop="if (pIdx !== activePageIdx) activatePage(pIdx); openPresets()"
+                        class="empty-sheet-btn-secondary">
+                  <span aria-hidden="true">✨</span>
+                  <span x-text="t('chooseTemplate')"></span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -3229,9 +4295,12 @@ function printGardenApp() {
                  :data-id="it.id"
                  :style="boxStyle(it)"
                  @pointerdown.stop="onPageItemDown($event, pIdx, it)"
-                 @dragover.prevent="if (pIdx === activePageIdx && it.type === 'image') { $event.stopPropagation(); dragOverId = it.id; }"
+                 @mouseenter="if (pIdx === activePageIdx) hoveredItemId = it.id"
+                 @mouseleave="if (hoveredItemId === it.id) hoveredItemId = null"
+                 @contextmenu.prevent.stop="if (pIdx !== activePageIdx) activatePage(pIdx); openContextMenu($event, pIdx === activePageIdx ? it : byId(it.id))"
+                 @dragover.prevent="if (pIdx === activePageIdx && (it.type === 'image' || it.type === 'shape')) { $event.stopPropagation(); dragOverId = it.id; }"
                  @dragleave="if (dragOverId === it.id) dragOverId = null"
-                 @drop.prevent="if (pIdx === activePageIdx && it.type === 'image') { $event.stopPropagation(); onDropOnImage($event, it); }">
+                 @drop.prevent="if (pIdx === activePageIdx && (it.type === 'image' || it.type === 'shape')) { $event.stopPropagation(); onDropOnImage($event, it); }">
 
               <!-- TESTO / TITOLO / PREZZO -->
               <template x-if="it.type === 'text'">
@@ -3271,31 +4340,60 @@ function printGardenApp() {
                      :style="`border-radius:${it.radius || 0}px;${opacityStyle(it)}`">
                   <img :src="it.src" draggable="false" class="w-full h-full"
                        :style="`object-fit:${it.fit || 'cover'}`" alt="">
-                  <div x-show="pIdx === activePageIdx && dragOverId === it.id"
-                       class="image-drop-overlay"
-                       :style="`border-radius:${it.radius || 0}px`">
-                    Rilascia per sostituire l'immagine
-                  </div>
+                  <template x-if="pIdx === activePageIdx && dragOverId === it.id">
+                    <div class="image-drop-overlay"
+                         :style="`border-radius:${it.radius || 0}px`">
+                      Rilascia per sostituire l'immagine
+                    </div>
+                  </template>
                 </div>
               </template>
 
               <!-- FORMA -->
               <template x-if="it.type === 'shape'">
-                <div class="w-full h-full pointer-events-none" :style="opacityStyle(it)">
+                <div class="w-full h-full pointer-events-none relative" :style="opacityStyle(it)">
                   <template x-if="['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                    <div class="w-full h-full"
+                    <div class="w-full h-full relative overflow-hidden"
                          :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
-                         :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color};background:${it.bgColor || 'transparent'}`"></div>
+                         :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}background:${it.bgColor || 'transparent'}`">
+                      <template x-if="it.imageSrc">
+                        <img :src="it.imageSrc" draggable="false" class="w-full h-full pointer-events-none" :style="`object-fit:${it.imageFit || 'cover'}`" alt="">
+                      </template>
+                      <div class="absolute inset-0 pointer-events-none"
+                           :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
+                           :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color}`"></div>
+                    </div>
                   </template>
                   <template x-if="!['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full overflow-visible">
-                      <path :d="shapePath(it.shape)"
-                            :fill="it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
-                            :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
-                            :stroke-width="it.strokeWidth ?? 3"
-                            stroke-linejoin="round"
-                            vector-effect="non-scaling-stroke"></path>
-                    </svg>
+                    <div class="w-full h-full relative">
+                      <template x-if="it.imageSrc">
+                        <div class="w-full h-full absolute inset-0">
+                          <svg width="0" height="0" class="absolute pointer-events-none">
+                            <defs>
+                              <clipPath :id="'sh-clip-'+it.id" clipPathUnits="objectBoundingBox">
+                                <path :d="shapePath(it.shape)" transform="scale(0.01, 0.01)"></path>
+                              </clipPath>
+                            </defs>
+                          </svg>
+                          <img :src="it.imageSrc" draggable="false" class="w-full h-full pointer-events-none"
+                               :style="`object-fit:${it.imageFit || 'cover'};clip-path:url(#sh-clip-${it.id})`" alt="">
+                        </div>
+                      </template>
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="relative w-full h-full overflow-visible">
+                        <path :d="shapePath(it.shape)"
+                              :fill="!it.imageSrc && it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
+                              :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
+                              :stroke-width="it.strokeWidth ?? 3"
+                              stroke-linejoin="round"
+                              vector-effect="non-scaling-stroke"></path>
+                      </svg>
+                    </div>
+                  </template>
+                  <template x-if="pIdx === activePageIdx && dragOverId === it.id">
+                    <div class="image-drop-overlay"
+                         :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px` : ((it.shape === 'ellipse' || it.shape === 'pill') ? 'border-radius:9999px' : '')}`">
+                      Rilascia per inserire nella forma
+                    </div>
                   </template>
                 </div>
               </template>
@@ -3306,20 +4404,6 @@ function printGardenApp() {
                      :style="`font-size:${it.size}px;${opacityStyle(it)}`" x-text="it.emoji"></div>
               </template>
 
-              <!-- BADGE BLOCCATO CLICCABILE (elementi singoli; i gruppi bloccati hanno un unico lucchetto sul riquadro di gruppo) -->
-              <template x-if="pIdx === activePageIdx && it.locked && !it.groupId">
-                <button type="button"
-                        @pointerdown.stop
-                        @click.stop="unlockItem(it)"
-                        title="Elemento bloccato — clicca per sbloccare"
-                        aria-label="Sblocca elemento"
-                        class="no-print lock-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/>
-                  </svg>
-                </button>
-              </template>
-
               <!-- MANIGLIE DI SELEZIONE (solo pagina attiva, nascoste se bloccato o in stampa) -->
               <template x-if="pIdx === activePageIdx && sel(it.id) && editingId !== it.id && !it.locked">
                 <div class="no-print">
@@ -3328,6 +4412,9 @@ function printGardenApp() {
                        @pointerdown.stop="onRotateDown($event, it)">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
                   </div>
+                  <div x-show="drag && drag.type === 'rotate' && drag.id === it.id"
+                       class="absolute left-1/2 -top-12 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold tabular-nums whitespace-nowrap pointer-events-none"
+                       x-text="Math.round(it.rotation || 0) + '°'"></div>
                   <!-- Maniglie sui 4 bordi (ridimensiona senza scalare la dimensione del contenuto) -->
                   <div class="edge-handle-n" title="Ridimensiona bordo superiore"
                        @pointerdown.stop="onResizeDown($event, it, 'n')">
@@ -3345,7 +4432,17 @@ function printGardenApp() {
                        @pointerdown.stop="onResizeDown($event, it, 'e')">
                     <span class="edge-pill-v"></span>
                   </div>
-                  <div class="absolute -right-2 -bottom-2 w-4 h-4 rounded-full bg-indigo-600 border-2 border-white cursor-nwse-resize pointer-events-auto"
+                  <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nwse-resize pointer-events-auto"
+                       style="left:-7px;top:-7px;width:14px;height:14px"
+                       @pointerdown.stop="onResizeDown($event, it, 'nw')"></div>
+                  <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nesw-resize pointer-events-auto"
+                       style="right:-7px;top:-7px;width:14px;height:14px"
+                       @pointerdown.stop="onResizeDown($event, it, 'ne')"></div>
+                  <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nesw-resize pointer-events-auto"
+                       style="left:-7px;bottom:-7px;width:14px;height:14px"
+                       @pointerdown.stop="onResizeDown($event, it, 'sw')"></div>
+                  <div class="absolute rounded-full bg-indigo-600 border-2 border-white cursor-nwse-resize pointer-events-auto"
+                       style="right:-7px;bottom:-7px;width:14px;height:14px"
                        @pointerdown.stop="onResizeDown($event, it, 'se')"></div>
                 </div>
               </template>
@@ -3353,9 +4450,34 @@ function printGardenApp() {
           </template>
         </div>
 
-        <!-- Lucchetto unico per ciascun gruppo bloccato (solo pagina attiva, nascosto in stampa) -->
+        <!-- Lucchetto per singoli elementi bloccati e gruppi bloccati (fuori da overflow:hidden del foglio, sempre visibile anche se l'angolo esce dal foglio) -->
         <template x-if="pIdx === activePageIdx">
           <div>
+            <template x-for="it in items" :key="'li-'+it.id">
+              <template x-if="it.locked && !it.groupId">
+                <div class="no-print absolute pointer-events-none"
+                     :style="boxStyle(it) + ';z-index:25'">
+                  <button type="button"
+                          @pointerdown.stop
+                          @click.stop="unlockItem(it)"
+                          title="Elemento bloccato — clicca per sbloccare"
+                          aria-label="Sblocca elemento"
+                          class="lock-badge pointer-events-auto">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </template>
+            </template>
+            <!-- Pillola nome del gruppo passando sopra un gruppo -->
+            <template x-if="hoveredGroupInfo()">
+              <div class="no-print absolute pointer-events-none"
+                   :style="`left:${hoveredGroupInfo().x}px;top:${hoveredGroupInfo().y}px;width:${hoveredGroupInfo().w}px;height:${hoveredGroupInfo().h}px;z-index:24`">
+                <div style="position:absolute;bottom:calc(100% + 6px);left:0;max-width:220px;padding:2px 8px;border-radius:9999px;background:rgba(30,41,59,0.9);color:#ffffff;font-size:10px;font-weight:700;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,0.18)"
+                     x-text="hoveredGroupInfo().name"></div>
+              </div>
+            </template>
             <template x-for="lg in lockedGroups()" :key="'lg-'+lg.groupId">
               <div class="no-print absolute z-20 pointer-events-none"
                    :style="`left:${lg.x}px;top:${lg.y}px;width:${lg.w}px;height:${lg.h}px`">
@@ -3416,21 +4538,43 @@ function printGardenApp() {
             </div>
           </template>
           <template x-if="it.type === 'shape'">
-            <div class="w-full h-full">
+            <div class="w-full h-full relative">
               <template x-if="['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                <div class="w-full h-full"
+                <div class="w-full h-full relative overflow-hidden"
                      :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
-                     :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color};background:${it.bgColor || 'transparent'}`"></div>
+                     :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}background:${it.bgColor || 'transparent'}`">
+                  <template x-if="it.imageSrc">
+                    <img :src="it.imageSrc" class="w-full h-full" :style="`object-fit:${it.imageFit || 'cover'}`" alt="">
+                  </template>
+                  <div class="absolute inset-0 pointer-events-none"
+                       :class="it.shape === 'ellipse' || it.shape === 'pill' ? 'rounded-full' : ''"
+                       :style="`${(it.shape || 'rect') === 'rect' ? `border-radius:${it.borderRadius ?? 12}px;` : ''}border:${(it.strokeWidth ?? 3)}px solid ${it.color === 'transparent' ? 'transparent' : it.color}`"></div>
+                </div>
               </template>
               <template x-if="!['rect','pill','ellipse'].includes(it.shape || 'rect')">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full overflow-visible">
-                  <path :d="shapePath(it.shape)"
-                        :fill="it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
-                        :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
-                        :stroke-width="it.strokeWidth ?? 3"
-                        stroke-linejoin="round"
-                        vector-effect="non-scaling-stroke"></path>
-                </svg>
+                <div class="w-full h-full relative">
+                  <template x-if="it.imageSrc">
+                    <div class="w-full h-full absolute inset-0">
+                      <svg width="0" height="0" class="absolute pointer-events-none">
+                        <defs>
+                          <clipPath :id="'sh-pr-clip-'+it.id" clipPathUnits="objectBoundingBox">
+                            <path :d="shapePath(it.shape)" transform="scale(0.01, 0.01)"></path>
+                          </clipPath>
+                        </defs>
+                      </svg>
+                      <img :src="it.imageSrc" class="w-full h-full"
+                           :style="`object-fit:${it.imageFit || 'cover'};clip-path:url(#sh-pr-clip-${it.id})`" alt="">
+                    </div>
+                  </template>
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="relative w-full h-full overflow-visible">
+                    <path :d="shapePath(it.shape)"
+                          :fill="!it.imageSrc && it.bgColor && it.bgColor !== 'transparent' ? it.bgColor : 'none'"
+                          :stroke="it.color && it.color !== 'transparent' ? it.color : 'none'"
+                          :stroke-width="it.strokeWidth ?? 3"
+                          stroke-linejoin="round"
+                          vector-effect="non-scaling-stroke"></path>
+                  </svg>
+                </div>
               </template>
             </div>
           </template>
@@ -3444,19 +4588,24 @@ function printGardenApp() {
   </template>
 </div>
 
-<!-- ==================== BARRA SUPERIORE ==================== -->
-<header class="no-print app-header absolute top-3 left-3 right-3 z-40 flex items-center justify-between gap-2 pointer-events-none">
+<!-- ==================== BARRA SUPERIORE (stile Canva) ==================== -->
+<header class="no-print app-header docked-topbar absolute top-0 left-0 right-0 z-40 px-3 py-1.5 backdrop-blur">
   <!-- Brand -->
-  <div class="flex items-center gap-2.5 pointer-events-auto min-w-0">
-    <img src="assets/printgarden.png" width="44" height="44" alt="printGarden" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 object-contain" draggable="false">
-    <div class="flex items-center">
-      <span class="brand-name text-[22px] sm:text-[26px] text-slate-900 leading-none">printGarden<span class="text-rose-500">.</span></span>
+  <div class="topbar-brand flex items-center gap-2 shrink-0">
+    <button type="button" @click="sidebarOpen = !sidebarOpen"
+            class="topbar-menu-btn w-8 h-8 place-items-center rounded-lg bg-white/90 border border-slate-200 text-slate-700 shrink-0"
+            :aria-label="t('toggleSidebar')" :aria-expanded="sidebarOpen" :title="t('toggleSidebar')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+    <img src="assets/printgarden.png" width="36" height="36" alt="printGarden" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 object-contain" draggable="false">
+    <div class="topbar-title items-center">
+      <span class="brand-name text-[20px] sm:text-[23px] text-slate-900 leading-none">printGarden<span class="text-rose-500">.</span></span>
     </div>
   </div>
 
   <!-- Selettore Formato rapido al centro -->
-  <div class="relative pointer-events-auto">
-    <div class="format-pill flex items-center gap-1 px-2 py-1">
+  <div class="topbar-center relative flex justify-center">
+    <div class="format-pill flex items-center gap-1 px-1.5 py-0.5">
       <button @click="formatOpen = !formatOpen; spellOpen = false"
               class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-slate-700 hover:bg-white transition"
               title="Cambia formato foglio">
@@ -3474,9 +4623,10 @@ function printGardenApp() {
       <span class="w-px h-4 bg-slate-200"></span>
       <button @click="snapEnabled = !snapEnabled"
               class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition"
-              :class="snapEnabled ? 'bg-indigo-100 text-indigo-700' : 'text-slate-500 hover:bg-white'"
+              :class="snapEnabled ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 opacity-60 hover:bg-white hover:opacity-100'"
               :aria-pressed="snapEnabled"
-              :title="t('magnet')">
+              :title="t('magnet') + (snapEnabled ? ' (attivo)' : ' (disattivo)')">
+        <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="snapEnabled ? 'background:#86efac' : 'background:#94a3b8'"></span>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
         <span x-text="t('magnet')"></span>
       </button>
@@ -3516,23 +4666,62 @@ function printGardenApp() {
               class="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 transition whitespace-nowrap">
         <span x-text="t('clearRulers')"></span>
       </button>
+      <span class="w-px h-4 bg-slate-200"></span>
+      <!-- Sfondo foglio -->
+      <div class="flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold text-slate-700 hover:bg-white transition whitespace-nowrap"
+           :title="t('sheetBgTitle')">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="color" x-model="sheetBg" @input="persist(false)" @change="persist()" class="color-dot-input" :title="t('sheetBgTitle')">
+          <span x-text="t('sheetBgTitle')"></span>
+        </label>
+        <button x-show="sheetBg.toUpperCase() !== '#FFFFFF'"
+                @click="sheetBg = '#FFFFFF'; persist()"
+                class="w-4 h-4 grid place-items-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition"
+                :title="t('white')" :aria-label="t('white')">×</button>
+      </div>
+      <span class="w-px h-4 bg-slate-200"></span>
+      <!-- Margini di sicurezza personalizzabili -->
+      <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap"
+           :title="t('safeMargins')">
+        <button @click="showMargins = !showMargins; persist()"
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-full transition"
+                :class="showMargins ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 opacity-60 hover:bg-white hover:opacity-100'"
+                :aria-pressed="showMargins"
+                :title="t('safeMargins') + (showMargins ? ' (attivi)' : ' (disattivi)')">
+          <span class="w-1.5 h-1.5 rounded-full shrink-0" :style="showMargins ? 'background:#86efac' : 'background:#94a3b8'"></span>
+          <span x-text="t('safeMargins')"></span>
+        </button>
+        <div x-show="showMargins" class="flex items-center gap-0.5 pl-0.5 pr-1">
+          <input type="number"
+                 x-model.number="marginMm"
+                 min="0" max="40" step="1"
+                 @input="marginMm = clamp(Number(marginMm) || 0, 0, 40); persist(false)"
+                 @change="marginMm = clamp(Number(marginMm) || 0, 0, 40); persist()"
+                 class="px-1 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700 text-center tabular-nums"
+                 style="width:40px"
+                 aria-label="Margini in mm">
+          <span class="text-[10px] text-slate-500 font-bold">mm</span>
+        </div>
+      </div>
     </div>
 
     <!-- Popover Formati & Guide -->
     <div x-cloak x-show="formatOpen" @click.outside="formatOpen = false" x-transition.opacity.duration.150ms
          class="absolute left-1/2 -translate-x-1/2 top-12 w-80 rounded-2xl bg-white ring-1 ring-black/5 p-3.5 text-xs z-50">
       <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Orientamento</span>
+        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide" x-text="t('orientationTitle')"></span>
         <div class="flex gap-1">
           <button @click="if (orientation !== 'portrait') toggleOrientation()"
                   class="px-2.5 py-1 rounded-lg border font-semibold transition"
-                  :class="orientation === 'portrait' ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">Verticale</button>
+                  :class="orientation === 'portrait' ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                  x-text="t('portrait')"></button>
           <button @click="if (orientation !== 'landscape') toggleOrientation()"
                   class="px-2.5 py-1 rounded-lg border font-semibold transition"
-                  :class="orientation === 'landscape' ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">Orizzontale</button>
+                  :class="orientation === 'landscape' ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                  x-text="t('landscape')"></button>
         </div>
       </div>
-      <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2">Formato foglio</div>
+      <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-2" x-text="t('formatTitle')"></div>
       <div class="grid grid-cols-2 gap-1.5 mb-3">
         <template x-for="f in FORMATS" :key="f.id">
           <button @click="setFormat(f.id)"
@@ -3547,7 +4736,7 @@ function printGardenApp() {
       <!-- Dimensioni Custom -->
       <div x-show="formatId === 'custom'" class="mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-semibold text-slate-600">Dimensioni personalizzate</span>
+          <span class="font-semibold text-slate-600" x-text="t('customSize')"></span>
           <div class="flex rounded-lg border border-slate-200 overflow-hidden bg-white">
             <button @click="setCustomUnit('mm')" class="px-2 py-0.5 text-[11px] font-bold" :class="customUnit === 'mm' ? 'bg-indigo-600 text-white' : 'text-slate-600'">mm</button>
             <button @click="setCustomUnit('cm')" class="px-2 py-0.5 text-[11px] font-bold" :class="customUnit === 'cm' ? 'bg-indigo-600 text-white' : 'text-slate-600'">cm</button>
@@ -3555,70 +4744,50 @@ function printGardenApp() {
         </div>
         <div class="flex items-center gap-2">
           <label class="flex-1">
-            <span class="text-[10px] text-slate-400">Larghezza</span>
+            <span class="text-[10px] text-slate-400" x-text="t('widthLabel')"></span>
             <input type="number" x-model.number="customW" @input="onCustomSizeChange(false)" @change="onCustomSizeChange()" min="2" max="1200" step="any"
                    class="w-full mt-0.5 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold">
           </label>
           <span class="mt-4 text-slate-400">×</span>
           <label class="flex-1">
-            <span class="text-[10px] text-slate-400">Altezza</span>
+            <span class="text-[10px] text-slate-400" x-text="t('heightLabel')"></span>
             <input type="number" x-model.number="customH" @input="onCustomSizeChange(false)" @change="onCustomSizeChange()" min="2" max="1200" step="any"
                    class="w-full mt-0.5 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold">
           </label>
         </div>
       </div>
-
-      <!-- Colore foglio -->
-      <div class="flex items-center justify-between mb-3 pt-1">
-        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Sfondo foglio</span>
-        <div class="flex items-center gap-1.5">
-          <button @click="sheetBg = '#FFFFFF'; persist()"
-                  class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition"
-                  :class="sheetBg.toUpperCase() === '#FFFFFF' ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">Bianco</button>
-          <label class="color-chip cursor-pointer" title="Scegli un colore specifico per il foglio">
-            <span>Colore</span>
-            <input type="color" x-model="sheetBg" @input="persist(false)" @change="persist()" class="color-dot-input">
-          </label>
-        </div>
-      </div>
-
-      <!-- Margini di stampa -->
-      <div class="flex items-center justify-between pt-1 border-t border-slate-100">
-        <span class="text-[11px] font-semibold text-slate-600">Margini sicurezza stampa (6 mm)</span>
-        <button @click="showMargins = !showMargins; persist()" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition"
-                :class="showMargins ? 'border-indigo-500 bg-indigo-50 text-indigo-800' : 'border-slate-200 text-slate-500'"
-                x-text="showMargins ? 'Attivi' : 'Spenti'"></button>
-      </div>
     </div>
   </div>
 
   <!-- Azioni a destra -->
-  <div class="header-actions flex items-center gap-0.5 pointer-events-auto">
+  <div class="topbar-actions header-actions flex items-center gap-0.5">
     <button class="w-8 h-8 grid place-items-center text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-45"
-            :disabled="!canUndo" @click="undo()" :title="t('undo') + ' (⌘Z / Ctrl+Z)'">
+            :disabled="!canUndo" @click="undo()" :title="t('undo') + ' (⌘Z / Ctrl+Z)'" :aria-label="t('undo')">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
     </button>
     <button class="w-8 h-8 grid place-items-center text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-45"
-            :disabled="!canRedo" @click="redo()" :title="t('redo') + ' (⇧⌘Z / Ctrl+Shift+Z / Ctrl+Y)'">
+            :disabled="!canRedo" @click="redo()" :title="t('redo') + ' (⇧⌘Z / Ctrl+Shift+Z / Ctrl+Y)'" :aria-label="t('redo')">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
     </button>
 
     <!-- Controllo Ortografia -->
     <div class="relative">
-      <button class="h-8 px-2.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:bg-white hover:text-slate-900"
+      <button class="h-8 px-2.5 flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 hover:bg-white hover:text-slate-900"
               @click="checkSpelling()" :title="t('spellTitle')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/><path d="m16 20 2 2 4-4"/></svg>
         <span class="hidden sm:inline" x-text="t('spellcheck')"></span>
-        <span x-show="totalSpellIssues() > 0"
-              class="spell-badge"
-              x-text="totalSpellIssues()"></span>
+        <span class="inline-flex items-center justify-center shrink-0" style="width:22px">
+          <span x-show="totalSpellIssues() > 0"
+                class="spell-badge"
+                x-text="totalSpellIssues()"></span>
+        </span>
       </button>
 
       <!-- Popover Ortografia -->
       <div x-cloak x-show="spellOpen" @click.outside="spellOpen = false" x-transition.opacity.duration.150ms
            class="absolute right-0 top-11 w-80 max-h-96 overflow-y-auto rounded-2xl bg-white ring-1 ring-black/5 p-3.5 text-xs z-50">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-bold text-slate-700">Controllo ortografia</span>
+          <span class="font-bold text-slate-700" x-text="t('spellTitle')"></span>
           <select x-model="spellLang" @change="checkSpelling()" class="px-2 py-0.5 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold">
             <option value="it">Italiano</option>
             <option value="en-US">English</option>
@@ -3627,12 +4796,10 @@ function printGardenApp() {
             <option value="de-DE">Deutsch</option>
           </select>
         </div>
-        <div x-show="spellLoading" class="py-6 text-center text-slate-400">Verifica in corso…</div>
+        <div x-show="spellLoading" class="py-6 text-center text-slate-400" x-text="t('checking')"></div>
         <div x-show="!spellLoading && spellError" class="p-2.5 rounded-xl bg-amber-50 text-amber-800 leading-relaxed" x-text="spellError"></div>
         <div x-show="!spellLoading && !spellError && spellCheckedOnce && !spellIssues.length"
-             class="py-5 text-center text-emerald-700 font-semibold">
-          ✓ Nessun refuso rilevato!
-        </div>
+             class="py-5 text-center text-emerald-700 font-semibold" x-text="t('noTypos')"></div>
         <div x-show="!spellLoading && spellIssues.length" class="flex flex-col gap-2">
           <template x-for="iss in spellIssues" :key="iss.id">
             <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70" @click="focusSpellItem(iss.itemId)">
@@ -3654,9 +4821,17 @@ function printGardenApp() {
       </div>
     </div>
 
+    <!-- Livelli (stile Photoshop) -->
+    <button class="h-8 px-2.5 flex items-center gap-1.5 text-xs font-semibold transition"
+            :class="layersOpen ? 'bg-indigo-100 text-indigo-700' : 'text-slate-600 hover:bg-white hover:text-slate-900'"
+            @click="layersOpen = !layersOpen" :title="t('layers')" :aria-label="t('layers')" :aria-pressed="layersOpen">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span class="hidden lg:inline" x-text="t('layers')"></span>
+    </button>
+
     <!-- Tema scuro/chiaro -->
     <button class="w-8 h-8 grid place-items-center text-slate-500 hover:bg-white hover:text-slate-800"
-            @click="toggleTheme()" :title="darkMode ? 'Tema chiaro' : 'Tema scuro'">
+            @click="toggleTheme()" :title="darkMode ? 'Tema chiaro' : 'Tema scuro'" :aria-label="darkMode ? 'Tema chiaro' : 'Tema scuro'">
       <svg x-show="!darkMode" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.9 13a9 9 0 0 1-9.9-9.9A9 9 0 1 0 20.9 13Z"/></svg>
       <svg x-cloak x-show="darkMode" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
     </button>
@@ -3664,7 +4839,7 @@ function printGardenApp() {
     <!-- Menu extra -->
     <div class="relative">
       <button class="w-8 h-8 grid place-items-center text-slate-500 hover:bg-white hover:text-slate-800"
-              @click="menuOpen = !menuOpen" title="Altre opzioni">
+              @click="menuOpen = !menuOpen" title="Altre opzioni" aria-label="Altre opzioni">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
       </button>
       <div x-cloak x-show="menuOpen" @click.outside="menuOpen = false" x-transition.opacity.duration.150ms
@@ -3711,16 +4886,17 @@ function printGardenApp() {
         </button>
         <div class="my-1 border-t border-slate-100"></div>
         <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold whitespace-nowrap"
-                @click="exportOpen = false; exportImage('png')">Esporta PNG</button>
+                @click="exportOpen = false; exportImage('png')" x-text="t('exportPng')"></button>
         <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold whitespace-nowrap"
-                @click="exportOpen = false; exportImage('jpeg')">Esporta JPG</button>
+                @click="exportOpen = false; exportImage('jpeg')" x-text="t('exportJpg')"></button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- ==================== COLONNA SCHEDE A SINISTRA ==================== -->
-<aside class="no-print tabs-sidebar absolute left-3 top-20 bottom-20 w-52 z-30 flex flex-col p-2 backdrop-blur">
+<!-- ==================== COLONNA SCHEDE A SINISTRA (attaccata al bordo stile Canva) ==================== -->
+<aside class="no-print tabs-sidebar docked-sidebar absolute left-0 bottom-0 w-52 z-30 flex flex-col p-2.5 backdrop-blur"
+       :class="sidebarOpen ? 'is-open' : 'is-closed'">
   <div class="flex items-center justify-between px-1.5 pb-2 mb-1">
     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wide" x-text="t('projects')"></span>
     <button @click="newBoard()" class="px-2.5 h-7 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-indigo-600 hover:text-white text-xs font-bold leading-none transition" :title="t('newBtn')" x-text="t('newBtn')"></button>
@@ -3802,7 +4978,7 @@ function printGardenApp() {
      x-ref="selectionToolbar"
      class="no-print absolute z-30"
      :style="selToolbarStyle()">
-  <div class="sel-toolbar backdrop-blur">
+  <div class="sel-toolbar backdrop-blur" :style="(layersOpen && layersDocked) ? `max-width:calc(100vw - ${layersSize.w + 24}px)` : ''">
 
     <!-- RIGA PROPRIETÀ: TESTO -->
     <template x-if="selHas('text')">
@@ -3819,7 +4995,7 @@ function printGardenApp() {
           <div x-cloak x-show="fontOpen" @click.outside="fontOpen = false; previewFont = null"
                @mouseleave="previewFont = null"
                class="absolute left-0 top-9 w-64 rounded-2xl bg-white ring-1 ring-black/5 p-2.5 z-50">
-            <input type="text" x-model="fontSearch" placeholder="Cerca Google Font…"
+            <input type="text" x-model="fontSearch" :placeholder="t('searchFonts')"
                    class="w-full px-2.5 py-1.5 mb-2 rounded-xl border border-slate-200 text-xs focus:border-indigo-400 focus:outline-none">
             <div class="max-h-56 overflow-y-auto flex flex-col gap-0.5">
               <template x-for="f in filteredFonts()" :key="f.name">
@@ -3835,6 +5011,11 @@ function printGardenApp() {
         </div>
 
         <button class="w-7 h-7 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 font-bold text-xs" @click="applySize(-2)" title="Riduci dimensione testo">A−</button>
+        <input type="number" min="8" max="260" step="1"
+               :value="firstSelected()?.size || 20"
+               @change="setFontSize($event.target.value, true)"
+               aria-label="Font size"
+               class="w-11 h-7 px-1 rounded-lg border border-slate-200 bg-slate-50 text-center text-xs font-bold tabular-nums text-slate-700 focus:border-indigo-400 focus:outline-none">
         <button class="w-7 h-7 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 font-bold text-sm" @click="applySize(2)" title="Ingrandisci dimensione testo">A+</button>
 
         <span class="sel-sep"></span>
@@ -3850,25 +5031,47 @@ function printGardenApp() {
                 @click="toggleTextProp('strike')" title="Barrato (es. prezzo precedente)">S</button>
         <button class="w-7 h-7 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 text-xs"
                 @click="applyTextProp('align', firstSelected()?.align === 'left' ? 'center' : (firstSelected()?.align === 'center' ? 'right' : 'left'))"
-                title="Cambia allineamento testo">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                :title="t('alignLabel')">
+          <svg x-show="firstSelected()?.align === 'left'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+          <svg x-show="!firstSelected()?.align || firstSelected()?.align === 'center'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg x-show="firstSelected()?.align === 'right'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
         </button>
+
+        <div class="color-chip" style="padding:0 4px">
+          <button type="button" class="px-1 rounded hover:bg-slate-200 cursor-pointer font-semibold"
+                  @click="setLineHeight(1.2)" :title="t('resetLineHeight')" x-text="t('lineHeightLabel')"></button>
+          <button type="button" class="w-5 h-5 grid place-items-center rounded text-xs font-bold hover:bg-slate-200" @click="setLineHeight((firstSelected()?.lineHeight || 1.2) - 0.1)" aria-label="Riduci interlinea">−</button>
+          <span class="px-0.5 text-[11px] font-bold tabular-nums" x-text="(firstSelected()?.lineHeight || 1.2).toFixed(1)"></span>
+          <button type="button" class="w-5 h-5 grid place-items-center rounded text-xs font-bold hover:bg-slate-200" @click="setLineHeight((firstSelected()?.lineHeight || 1.2) + 0.1)" aria-label="Aumenta interlinea">+</button>
+        </div>
 
         <span class="sel-sep"></span>
 
         <!-- Colore testo: solo colore specifico -->
         <label class="color-chip cursor-pointer" title="Scegli colore del testo">
-          <span>Testo</span>
+          <span x-text="t('textLabel')"></span>
           <input type="color" :value="firstSelected()?.color || '#1E293B'" @input="applyColor($event.target.value, false)" @change="applyColor($event.target.value)" class="color-dot-input">
         </label>
 
         <!-- Sfondo testo: colore specifico o trasparente -->
         <div class="color-chip" title="Scegli sfondo del testo o trasparente">
-          <span>Sfondo</span>
+          <span x-text="t('bgLabel')"></span>
           <input type="color" :value="firstSelected()?.bgColor && firstSelected()?.bgColor !== 'transparent' ? firstSelected().bgColor : '#F8DF94'"
                  @input="applyBgColor($event.target.value, false)" @change="applyBgColor($event.target.value)" class="color-dot-input" title="Scegli colore sfondo">
           <button class="color-none-btn" :class="!firstSelected()?.bgColor || firstSelected()?.bgColor === 'transparent' ? 'is-active' : ''"
                   @click="applyBgColor('transparent')" title="Sfondo trasparente" aria-label="Sfondo trasparente"></button>
+        </div>
+
+        <!-- Raggio angoli testo -->
+        <div class="color-chip" :title="t('radiusLabel')">
+          <span x-text="t('radiusLabel')"></span>
+          <input type="range" min="0" max="80" step="2"
+                 :value="firstSelected()?.borderRadius || 0"
+                 @input="setItemRadius($event.target.value, false)"
+                 @change="setItemRadius($event.target.value, true)"
+                 style="width:48px;accent-color:#254e3b;cursor:pointer">
+          <span class="text-[11px] font-bold tabular-nums" style="min-width:28px;text-align:right"
+                x-text="(firstSelected()?.borderRadius || 0) + 'px'"></span>
         </div>
       </div>
     </template>
@@ -3879,7 +5082,7 @@ function printGardenApp() {
         <button class="sel-btn sel-btn-primary"
                 @click="triggerReplaceImage()" title="Sostituisci immagine mantenendo posizione e stile (puoi anche trascinarne una sopra)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>Sostituisci</span>
+          <span x-text="t('replaceImage')"></span>
         </button>
         <button class="sel-btn sel-btn-primary"
                 @click="openCrop()" :title="t('crop')">
@@ -3894,8 +5097,48 @@ function printGardenApp() {
         <button class="sel-btn" @click="toggleImageFit()">
           <span x-text="firstSelected()?.fit === 'contain' ? t('fitContain') : t('fitCover')"></span>
         </button>
-        <div class="color-chip" title="Opacità immagine">
-          <span>Opacità</span>
+        <div class="color-chip" :title="t('radiusLabel')">
+          <span x-text="t('radiusLabel')"></span>
+          <input type="range" min="0" max="80" step="2"
+                 :value="firstSelected()?.radius || 0"
+                 @input="setImageRadius($event.target.value, false)"
+                 @change="setImageRadius($event.target.value, true)"
+                 style="width:54px;accent-color:#254e3b;cursor:pointer">
+          <span class="text-[11px] font-bold tabular-nums" style="min-width:28px;text-align:right"
+                x-text="(firstSelected()?.radius || 0) + 'px'"></span>
+        </div>
+        <div class="color-chip" :title="t('opacityLabel')">
+          <span x-text="t('opacityLabel')"></span>
+          <input type="range" min="10" max="100" step="5"
+                 :value="Math.round((firstSelected()?.opacity ?? 1) * 100)"
+                 @input="setOpacity($event.target.value, false)"
+                 @change="setOpacity($event.target.value, true)"
+                 style="width:54px;accent-color:#254e3b;cursor:pointer">
+          <span class="text-[11px] font-bold tabular-nums" style="min-width:32px;text-align:right"
+                x-text="Math.round((firstSelected()?.opacity ?? 1) * 100) + '%'"></span>
+        </div>
+      </div>
+    </template>
+
+    <!-- RIGA PROPRIETÀ: EMOJI -->
+    <template x-if="selHas('emoji')">
+      <div class="sel-row">
+        <button class="w-7 h-7 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 font-bold text-xs" @click="applySize(-4)" title="Riduci emoji">A−</button>
+        <span class="px-1 text-[11px] font-bold tabular-nums text-slate-600" x-text="(firstSelected()?.size || 58) + 'px'"></span>
+        <button class="w-7 h-7 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 font-bold text-sm" @click="applySize(4)" title="Ingrandisci emoji">A+</button>
+        <span class="sel-sep"></span>
+        <div class="color-chip" :title="t('radiusLabel')">
+          <span x-text="t('radiusLabel')"></span>
+          <input type="range" min="0" max="80" step="2"
+                 :value="firstSelected()?.borderRadius || 0"
+                 @input="setItemRadius($event.target.value, false)"
+                 @change="setItemRadius($event.target.value, true)"
+                 style="width:48px;accent-color:#254e3b;cursor:pointer">
+          <span class="text-[11px] font-bold tabular-nums" style="min-width:28px;text-align:right"
+                x-text="(firstSelected()?.borderRadius || 0) + 'px'"></span>
+        </div>
+        <div class="color-chip" :title="t('opacityLabel')">
+          <span x-text="t('opacityLabel')"></span>
           <input type="range" min="10" max="100" step="5"
                  :value="Math.round((firstSelected()?.opacity ?? 1) * 100)"
                  @input="setOpacity($event.target.value, false)"
@@ -3945,7 +5188,7 @@ function printGardenApp() {
         <!-- Raggio angoli (solo per Riquadro) -->
         <template x-if="(firstSelected()?.shape || 'rect') === 'rect'">
           <div class="color-chip" title="Arrotondamento angoli">
-            <span>Raggio</span>
+            <span x-text="t('radiusLabel')"></span>
             <input type="range" min="0" max="80" step="2"
                    :value="firstSelected()?.borderRadius ?? 12"
                    @input="setShapeRadius($event.target.value, false)"
@@ -3955,9 +5198,32 @@ function printGardenApp() {
           </div>
         </template>
 
+        <!-- Immagine nella forma: inserisci/sostituisci e fit/contain/fill -->
+        <button class="sel-btn" @click="triggerShapeImage()" :title="firstSelected()?.imageSrc ? t('replaceImage') : t('image')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+          <span x-text="firstSelected()?.imageSrc ? t('replaceImage') : t('image')"></span>
+        </button>
+        <template x-if="firstSelected()?.imageSrc">
+          <div class="flex items-center gap-1">
+            <div class="color-chip" style="padding:2px">
+              <button class="px-1.5 py-0.5 rounded text-[11px] font-bold transition"
+                      :class="(firstSelected()?.imageFit || 'cover') === 'cover' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'"
+                      @click="setShapeImageFit('cover')" title="Riempi ritagliando (Cover)">Cover</button>
+              <button class="px-1.5 py-0.5 rounded text-[11px] font-bold transition"
+                      :class="firstSelected()?.imageFit === 'contain' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'"
+                      @click="setShapeImageFit('contain')" title="Adatta intero (Contain)">Contain</button>
+              <button class="px-1.5 py-0.5 rounded text-[11px] font-bold transition"
+                      :class="firstSelected()?.imageFit === 'fill' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'"
+                      @click="setShapeImageFit('fill')" title="Stira nella forma (Fill)">Fill</button>
+            </div>
+            <button class="w-6 h-6 grid place-items-center rounded-full text-slate-500 hover:bg-rose-50 hover:text-rose-600 font-bold text-xs transition"
+                    @click="clearShapeImage()" title="Rimuovi immagine dalla forma" aria-label="Rimuovi immagine">×</button>
+          </div>
+        </template>
+
         <!-- Opacità forma -->
-        <div class="color-chip" title="Opacità forma">
-          <span>Opacità</span>
+        <div class="color-chip" :title="t('opacityLabel')">
+          <span x-text="t('opacityLabel')"></span>
           <input type="range" min="10" max="100" step="5"
                  :value="Math.round((firstSelected()?.opacity ?? 1) * 100)"
                  @input="setOpacity($event.target.value, false)"
@@ -3974,6 +5240,29 @@ function printGardenApp() {
       <template x-if="selection.length > 1">
         <span class="text-[11px] font-bold text-white bg-indigo-600 rounded-full px-2 py-0.5"
               x-text="selection.length + ' ' + t('selectedCount')"></span>
+      </template>
+
+      <template x-if="selection.length > 1">
+        <div class="rounded-lg bg-black/5 dark:bg-white/5 px-1 py-0.5" style="display:inline-flex;align-items:center;gap:2px">
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('left')" :title="t('alignLeft')" :aria-label="t('alignLeft')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="3" x2="4" y2="21"/><rect x="8" y="6" width="12" height="4" rx="1"/><rect x="8" y="14" width="7" height="4" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('centerX')" :title="t('alignCenter')" :aria-label="t('alignCenter')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><rect x="6" y="6" width="12" height="4" rx="1"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('right')" :title="t('alignRight')" :aria-label="t('alignRight')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="20" y1="3" x2="20" y2="21"/><rect x="4" y="6" width="12" height="4" rx="1"/><rect x="9" y="14" width="7" height="4" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('top')" :title="t('alignTop')" :aria-label="t('alignTop')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="4" x2="21" y2="4"/><rect x="6" y="8" width="4" height="12" rx="1"/><rect x="14" y="8" width="4" height="7" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('centerY')" :title="t('alignMiddle')" :aria-label="t('alignMiddle')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><rect x="6" y="6" width="4" height="12" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 grid place-items-center rounded hover:bg-white dark:hover:bg-white/10 text-slate-700" @click="alignSelected('bottom')" :title="t('alignBottom')" :aria-label="t('alignBottom')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="20" x2="21" y2="20"/><rect x="6" y="4" width="4" height="12" rx="1"/><rect x="14" y="9" width="4" height="7" rx="1"/></svg>
+          </button>
+        </div>
       </template>
 
       <template x-if="canGroup()">
@@ -4000,6 +5289,16 @@ function printGardenApp() {
         <span x-text="t('duplicate')"></span>
       </button>
 
+      <button class="sel-btn" @click="copyStyleSel()" title="⇧⌘C / Ctrl+Shift+C">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>
+        <span x-text="t('copyStyle')"></span>
+      </button>
+
+      <button x-show="copiedStyle && selectedItems().some(i => i.type === copiedStyle.type)"
+              class="sel-btn sel-btn-primary" @click="pasteStyleSel()" title="⇧⌘V / Ctrl+Shift+V">
+        <span x-text="t('pasteStyle')"></span>
+      </button>
+
       <button class="sel-btn" @click="zOrder(true)">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
         <span x-text="t('bringUp')"></span>
@@ -4017,7 +5316,7 @@ function printGardenApp() {
           <path x-show="selHasLocked()" d="M7 11V7a5 5 0 0 1 10 0v4"/>
           <path x-show="!selHasLocked()" d="M7 11V7a5 5 0 0 1 9.9-1"/>
         </svg>
-        <span x-text="selHasLocked() ? 'Sblocca' : 'Blocca'"></span>
+        <span x-text="selHasLocked() ? t('unlock') : t('lock')"></span>
       </button>
 
       <button class="sel-btn sel-btn-danger" @click="deleteSel()" title="⌫">
@@ -4079,7 +5378,7 @@ function printGardenApp() {
       </button>
       <button @click="openPresets()" title="Scegli un template pronto da importare in una nuova pagina">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-        <span class="tool-label">Template</span>
+        <span class="tool-label" x-text="t('templates')"></span>
       </button>
     </div>
   </div>
@@ -4094,10 +5393,11 @@ function printGardenApp() {
 </div>
 
 <!-- ==================== CONTROLLI ZOOM (stessa altezza e radius di format-pill) ==================== -->
-<div class="no-print zoom-pill absolute z-20 bottom-4 right-4 hidden sm:flex backdrop-blur">
-  <button title="Zoom out" @click="zoomBy(1/1.2)" style="padding:0 10px">−</button>
+<div class="no-print zoom-pill absolute z-20 flex backdrop-blur"
+     :style="(layersOpen && layersDocked) ? `right:${layersSize.w + 16}px` : ''">
+  <button title="Zoom out" aria-label="Zoom out" @click="zoomBy(1/1.2)" style="padding:0 10px">−</button>
   <button class="tabular-nums" style="min-width:48px;padding:0 6px" title="100%" @click="resetZoom()" x-text="zoomPct()"></button>
-  <button title="Zoom in" @click="zoomBy(1.2)" style="padding:0 10px">+</button>
+  <button title="Zoom in" aria-label="Zoom in" @click="zoomBy(1.2)" style="padding:0 10px">+</button>
   <span class="w-px h-4 bg-slate-200 mx-0.5"></span>
   <button @click="fitSheet()" x-text="t('fitScreen')"></button>
 </div>
@@ -4108,7 +5408,7 @@ function printGardenApp() {
 <input type="file" x-ref="fileImport" accept=".json,application/json" class="hidden" @change="onFileImport($event)">
 
 <!-- Galleria Template / Preset -->
-<div x-cloak x-show="presetsOpen" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/50 backdrop-blur-sm p-4" @click.self="presetsOpen = false">
+<div x-cloak x-show="presetsOpen" role="dialog" aria-modal="true" :aria-label="t('templatesTitle')" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/50 backdrop-blur-sm p-4" @click.self="presetsOpen = false">
   <div class="preset-modal">
     <div class="preset-header">
       <div class="flex items-center gap-3 min-w-0">
@@ -4116,8 +5416,8 @@ function printGardenApp() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
         </div>
         <div class="min-w-0">
-          <h2 class="text-xl font-bold text-slate-900 leading-tight">Template pronti</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Scegli un modello da importare come nuova pagina nel progetto attivo</p>
+          <h2 class="text-xl font-bold text-slate-900 leading-tight" x-text="t('templatesTitle')"></h2>
+          <p class="text-xs text-slate-500 mt-0.5" x-text="t('templatesSubtitle')"></p>
         </div>
       </div>
       <button @click="presetsOpen = false" class="w-8 h-8 grid place-items-center rounded-full text-slate-600 hover:bg-slate-100 text-lg leading-none shrink-0" aria-label="Chiudi">×</button>
@@ -4134,12 +5434,12 @@ function printGardenApp() {
           </button>
         </template>
       </div>
-      <input type="search" x-model="presetSearch" placeholder="Cerca template…" class="preset-search" aria-label="Cerca template">
+      <input type="search" x-model="presetSearch" :placeholder="t('searchTemplates')" class="preset-search" :aria-label="t('searchTemplates')">
     </div>
 
     <div class="flex-1 overflow-y-auto p-6">
-      <div x-show="presetsLoading && !presets.length" class="py-12 text-center text-sm text-slate-400">Caricamento template…</div>
-      <div x-show="!presetsLoading && filteredPresets().length === 0" class="py-12 text-center text-sm text-slate-400">Nessun template trovato per questa ricerca.</div>
+      <div x-show="presetsLoading && !presets.length" class="py-12 text-center text-sm text-slate-400" x-text="t('loadingTemplates')"></div>
+      <div x-show="!presetsLoading && filteredPresets().length === 0" class="py-12 text-center text-sm text-slate-400" x-text="t('noTemplatesFound')"></div>
       <div x-show="filteredPresets().length > 0" class="preset-grid">
         <template x-for="pr in filteredPresets()" :key="pr.id">
           <button type="button" @click="importPresetAsPage(pr)" class="preset-card">
@@ -4190,7 +5490,7 @@ function printGardenApp() {
                 </div>
               </div>
               <div class="preset-hover-cta">
-                <span class="preset-hover-pill">+ Usa in nuova pagina</span>
+                <span class="preset-hover-pill" x-text="t('useTemplate')"></span>
               </div>
             </div>
             <div class="p-3.5 flex flex-col gap-1.5">
@@ -4209,7 +5509,7 @@ function printGardenApp() {
 
 <!-- ==================== MODALI ==================== -->
 <!-- Onboarding primo accesso -->
-<div x-cloak x-show="onboarding" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/35 backdrop-blur-sm p-4" @click.self="closeOnboarding()">
+<div x-cloak x-show="onboarding" role="dialog" aria-modal="true" :aria-label="t('welcomeTitle')" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/35 backdrop-blur-sm p-4" @click.self="closeOnboarding()">
   <div class="w-full max-w-md rounded-2xl bg-white p-6 relative">
     <div class="flex items-center justify-between mb-3">
       <span class="brand-name text-xl text-slate-900">printGarden<span class="text-rose-500">.</span></span>
@@ -4240,13 +5540,13 @@ function printGardenApp() {
 </div>
 
 <!-- Ritaglio immagine -->
-<div x-cloak x-show="cropBox" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/50 backdrop-blur-sm p-4"
+<div x-cloak x-show="cropBox" role="dialog" aria-modal="true" :aria-label="t('cropTitle')" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/50 backdrop-blur-sm p-4"
      @pointermove.window="onCropMove($event)" @pointerup.window="onCropUp()" @click.self="cropBox = null">
   <div class="w-full max-w-lg rounded-2xl bg-white p-5">
     <div class="flex items-center justify-between mb-3">
-      <h2 class="text-lg font-bold text-slate-900">Ritaglia immagine</h2>
+      <h2 class="text-lg font-bold text-slate-900" x-text="t('cropTitle')"></h2>
       <div class="flex items-center gap-1 text-xs">
-        <button @click="setCropRatio(null)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Libero</button>
+        <button @click="setCropRatio(null)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700" x-text="t('cropFree')"></button>
         <button @click="setCropRatio(1)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">1:1</button>
         <button @click="setCropRatio(4/3)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">4:3</button>
         <button @click="setCropRatio(16/9)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">16:9</button>
@@ -4269,45 +5569,48 @@ function printGardenApp() {
       </div>
     </div>
     <div class="mt-4 flex justify-end gap-2">
-      <button @click="cropBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Annulla</button>
-      <button @click="applyCrop()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Applica ritaglio</button>
+      <button @click="cropBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100" x-text="t('cancel')"></button>
+      <button @click="applyCrop()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700" x-text="t('applyCrop')"></button>
     </div>
   </div>
 </div>
 
 <!-- Rinomina scheda -->
-<div x-cloak x-show="renameBox" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="renameBox = null">
+<div x-cloak x-show="renameBox" role="dialog" aria-modal="true" :aria-label="t('renameProject')" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="renameBox = null">
   <form @submit.prevent="commitRename()" class="w-full max-w-sm rounded-2xl bg-white p-5">
-    <h2 class="text-lg font-bold text-slate-900 mb-3">Rinomina progetto</h2>
+    <h2 class="text-lg font-bold text-slate-900 mb-3" x-text="t('renameProject')"></h2>
     <input id="rename-input" type="text" x-model="renameVal" maxlength="60"
            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:outline-none">
     <div class="mt-4 flex justify-end gap-2">
-      <button type="button" @click="renameBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Annulla</button>
-      <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700">Salva</button>
+      <button type="button" @click="renameBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100" x-text="t('cancel')"></button>
+      <button type="submit" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700" x-text="t('save')"></button>
     </div>
   </form>
 </div>
 
 <!-- Conferma -->
-<div x-cloak x-show="confirmBox" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="confirmBox = null">
+<div x-cloak x-show="confirmBox" role="dialog" aria-modal="true" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="confirmBox = null">
   <div class="w-full max-w-sm rounded-2xl bg-white p-5">
     <p class="text-sm font-semibold text-slate-800" x-text="confirmBox?.msg"></p>
     <div class="mt-4 flex justify-end gap-2">
-      <button @click="confirmBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Annulla</button>
-      <button @click="const fn = confirmBox.fn; confirmBox = null; fn()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700">Conferma</button>
+      <button @click="confirmBox = null" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100" x-text="t('cancel')"></button>
+      <button @click="const fn = confirmBox.fn; confirmBox = null; fn()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700" x-text="t('confirm')"></button>
     </div>
   </div>
 </div>
 
 <!-- Scorciatoie -->
-<div x-cloak x-show="helpOpen" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="helpOpen = false">
+<div x-cloak x-show="helpOpen" role="dialog" aria-modal="true" :aria-label="t('shortcutsTitle')" class="no-print fixed inset-0 z-50 grid place-items-center bg-slate-900/25 backdrop-blur-sm p-4" @click.self="helpOpen = false">
   <div class="w-full max-w-md rounded-2xl bg-white p-5 text-xs">
     <div class="flex items-center justify-between mb-3">
       <h2 class="text-lg font-bold text-slate-900" x-text="t('shortcutsTitle')"></h2>
-      <button @click="helpOpen = false" class="w-7 h-7 grid place-items-center rounded-lg hover:bg-slate-100">×</button>
+      <button @click="helpOpen = false" class="w-7 h-7 grid place-items-center rounded-lg hover:bg-slate-100" aria-label="Chiudi">×</button>
     </div>
     <div class="divide-y divide-slate-100 text-slate-600">
       <div class="flex justify-between py-2"><span x-text="t('scPrint')"></span><b class="text-slate-800">⌘P / Ctrl+P</b></div>
+      <div class="flex justify-between py-2"><span x-text="t('scCopyPaste')"></span><b class="text-slate-800">⌘C · ⌘X · ⌘V / Ctrl+C · X · V</b></div>
+      <div class="flex justify-between py-2"><span x-text="t('scStyle')"></span><b class="text-slate-800">⇧⌘C · ⇧⌘V / Ctrl+Shift+C · V</b></div>
+      <div class="flex justify-between py-2"><span x-text="t('scSelectAll')"></span><b class="text-slate-800">⌘A / Ctrl+A</b></div>
       <div class="flex justify-between py-2"><span x-text="t('scPaste')"></span><b class="text-slate-800">⌘V / Ctrl+V</b></div>
       <div class="flex justify-between py-2"><span x-text="t('scUndo')"></span><b class="text-slate-800">⌘Z · ⇧⌘Z</b></div>
       <div class="flex justify-between py-2"><span x-text="t('scDup')"></span><b class="text-slate-800">⌘D / Ctrl+D</b></div>
@@ -4318,6 +5621,280 @@ function printGardenApp() {
     </div>
   </div>
 </div>
+
+<!-- Menu contestuale tasto destro -->
+<div x-cloak x-show="contextMenu" @click.outside="closeContextMenu()"
+     class="no-print fixed z-50 w-52 rounded-2xl bg-white ring-1 ring-black/10 shadow-xl py-1.5 text-xs"
+     :style="contextMenu ? `left:${contextMenu.x}px;top:${contextMenu.y}px` : ''">
+  <template x-if="contextMenu?.hasItem">
+    <div>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="copySel(); closeContextMenu()">
+        <span x-text="t('ctxCopy')"></span><span class="text-[10px] text-slate-400">⌘C</span>
+      </button>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="cutSel(); closeContextMenu()">
+        <span x-text="t('ctxCut')"></span><span class="text-[10px] text-slate-400">⌘X</span>
+      </button>
+      <button x-show="clipboard.length > 0" class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="pasteItems(clipboard, _clipboardOrigin); closeContextMenu()">
+        <span x-text="t('ctxPaste')"></span><span class="text-[10px] text-slate-400">⌘V</span>
+      </button>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="duplicateSel(); closeContextMenu()">
+        <span x-text="t('duplicate')"></span><span class="text-[10px] text-slate-400">⌘D</span>
+      </button>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="copyStyleSel(); closeContextMenu()">
+        <span x-text="t('copyStyle')"></span><span class="text-[10px] text-slate-400">⇧⌘C</span>
+      </button>
+      <button x-show="copiedStyle && selectedItems().some(i => i.type === copiedStyle.type)"
+              class="w-full flex items-center justify-between px-3.5 py-2 text-indigo-700 hover:bg-indigo-50 font-semibold" @click="pasteStyleSel(); closeContextMenu()">
+        <span x-text="t('pasteStyle')"></span><span class="text-[10px] opacity-75">⇧⌘V</span>
+      </button>
+      <div class="my-1 border-t border-slate-100"></div>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="centerSelectedOnSheet(); closeContextMenu()" x-text="t('center')"></button>
+      <button x-show="canGroup()" class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="createGroup(); closeContextMenu()">
+        <span x-text="t('group')"></span><span class="text-[10px] text-slate-400">⌘G</span>
+      </button>
+      <button x-show="hasGroup()" class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="ungroupSelection(); closeContextMenu()">
+        <span x-text="t('ungroup')"></span><span class="text-[10px] text-slate-400">⇧⌘G</span>
+      </button>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="zOrder(true); closeContextMenu()" x-text="t('bringUp')"></button>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="zOrder(false); closeContextMenu()" x-text="t('sendDown')"></button>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="toggleLockSel(); closeContextMenu()" x-text="selHasLocked() ? t('unlock') : t('lock')"></button>
+      <div class="my-1 border-t border-slate-100"></div>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-rose-600 hover:bg-rose-50 font-semibold" @click="deleteSel(); closeContextMenu()">
+        <span x-text="t('delete')"></span><span class="text-[10px] opacity-75">⌫</span>
+      </button>
+    </div>
+  </template>
+  <template x-if="contextMenu && !contextMenu.hasItem">
+    <div>
+      <button x-show="clipboard.length > 0" class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="pasteItems(clipboard, _clipboardOrigin); closeContextMenu()">
+        <span x-text="t('ctxPaste')"></span><span class="text-[10px] text-slate-400">⌘V</span>
+      </button>
+      <button x-show="items.length > 0" class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold" @click="selectAllItems(); closeContextMenu()">
+        <span x-text="t('ctxSelectAll')"></span><span class="text-[10px] text-slate-400">⌘A</span>
+      </button>
+      <div x-show="clipboard.length > 0 || items.length > 0" class="my-1 border-t border-slate-100"></div>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold"
+              @click="const p = { x: contextMenu.sheetX, y: contextMenu.sheetY }; closeContextMenu(); addText(p)"
+              x-text="t('addTextQuick')"></button>
+      <button class="w-full text-left px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold"
+              @click="_pendingImagePos = { x: contextMenu.sheetX, y: contextMenu.sheetY }; closeContextMenu(); $refs.fileImage.click()"
+              x-text="'+ ' + t('image')"></button>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold"
+              @click.stop="contextMenu.sub = contextMenu.sub === 'shapes' ? null : 'shapes'">
+        <span x-text="'+ ' + t('shapes')"></span>
+        <span class="text-[10px] text-slate-400" x-text="contextMenu.sub === 'shapes' ? '▾' : '▸'"></span>
+      </button>
+      <div x-show="contextMenu.sub === 'shapes'" class="px-2.5 pb-2 grid grid-cols-3 gap-1">
+        <template x-for="sh in SHAPES" :key="'ctx-sh-'+sh.id">
+          <button type="button"
+                  class="flex flex-col items-center gap-0.5 p-1.5 rounded-lg hover:bg-slate-100 text-slate-700"
+                  :title="sh.label"
+                  @click="const p = { x: contextMenu.sheetX, y: contextMenu.sheetY }; closeContextMenu(); addShape(sh.id, p)">
+            <svg width="16" height="16" viewBox="0 0 100 100" class="text-indigo-600"><path :d="sh.path" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+            <span class="text-[9px] font-semibold truncate w-full text-center" x-text="sh.label"></span>
+          </button>
+        </template>
+      </div>
+      <button class="w-full flex items-center justify-between px-3.5 py-2 text-slate-700 hover:bg-slate-50 font-semibold"
+              @click.stop="contextMenu.sub = contextMenu.sub === 'emoji' ? null : 'emoji'">
+        <span x-text="'+ ' + t('emoji')"></span>
+        <span class="text-[10px] text-slate-400" x-text="contextMenu.sub === 'emoji' ? '▾' : '▸'"></span>
+      </button>
+      <div x-show="contextMenu.sub === 'emoji'" class="px-2.5 pb-2 grid grid-cols-6 gap-1 max-h-32 overflow-y-auto">
+        <template x-for="em in EMOJIS" :key="'ctx-em-'+em">
+          <button type="button"
+                  class="w-7 h-7 grid place-items-center rounded-lg text-base hover:bg-slate-100"
+                  x-text="em"
+                  @click="const p = { x: contextMenu.sheetX, y: contextMenu.sheetY }; closeContextMenu(); addEmoji(em, p)"></button>
+        </template>
+      </div>
+    </div>
+  </template>
+</div>
+
+<!-- Pannello Livelli flottante / ancorabile a destra (stile Photoshop) -->
+<aside x-cloak x-show="layersOpen"
+       class="no-print layers-panel z-30 flex flex-col backdrop-blur"
+       :class="layersDocked ? 'is-docked' : 'is-floating'"
+       :style="layersPanelStyle()">
+  <div class="layers-header flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-200/80 shrink-0"
+       :class="layersDocked ? '' : 'cursor-grab active:cursor-grabbing'"
+       @pointerdown="startLayersDrag($event)">
+    <div class="flex items-center gap-1.5 min-w-0">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-indigo-600"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span class="text-xs font-bold text-slate-800 truncate" x-text="t('layers')"></span>
+      <span class="px-1.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold text-slate-500 tabular-nums" x-text="items.length"></span>
+    </div>
+    <div class="flex items-center gap-1 shrink-0" @pointerdown.stop>
+      <button type="button" @click="createGroupFromLayers()"
+              class="h-6 px-2 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 flex items-center gap-1"
+              :title="t('newGroup')" :aria-label="t('newGroup')">
+        <span x-text="t('newGroup')"></span>
+      </button>
+      <button type="button" @click="layersDocked = !layersDocked"
+              class="h-6 px-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-1"
+              :title="layersDocked ? t('undockFloat') : t('dockRight')"
+              :aria-label="layersDocked ? t('undockFloat') : t('dockRight')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </button>
+      <button type="button" @click="layersOpen = false"
+              class="w-6 h-6 grid place-items-center rounded-lg text-slate-500 hover:bg-slate-100 text-sm leading-none"
+              aria-label="Chiudi">×</button>
+    </div>
+  </div>
+
+  <div class="flex-1 min-h-0 overflow-y-auto p-2 flex flex-col gap-1" @dragover.prevent @dragend="onLayerDragEnd()">
+    <div x-show="items.length === 0" class="py-8 px-3 text-center text-xs text-slate-400" x-text="t('noLayers')"></div>
+    <template x-for="node in layerNodes()" :key="node.key + '-' + node.depth">
+      <div class="layer-row relative flex items-center gap-1.5 px-2 py-1.5 rounded-xl border text-xs cursor-pointer transition select-none"
+           draggable="true"
+           @dragstart="onLayerDragStart($event, node)"
+           @dragover.prevent.stop="onLayerDragOver($event, node)"
+           @drop.prevent.stop="onLayerDrop($event, node)"
+           @dragend="onLayerDragEnd()"
+           :class="[
+             node.depth === 1 ? 'layer-child' : '',
+             node.kind === 'group' ? 'layer-group-row' : '',
+             (node.kind === 'group' ? node.allSelected : sel(node.it.id)) ? 'is-selected' : 'border-transparent hover:bg-slate-100/80',
+             (node.kind === 'group' ? node.allHidden : node.it.hidden) ? 'opacity-50' : '',
+             (layerDropTarget && layerDropTarget.key === node.key && layerDropTarget.pos === 'into') ? 'layer-drop-into' : ''
+           ]"
+           @click="node.kind === 'group' ? selectGroupLayer($event, node.groupId) : selectLayer($event, node.it)">
+        <!-- Indicatori drag & drop sopra/sotto -->
+        <div x-show="layerDropTarget && layerDropTarget.key === node.key && layerDropTarget.pos === 'above'" class="layer-drop-line-top"></div>
+        <div x-show="layerDropTarget && layerDropTarget.key === node.key && layerDropTarget.pos === 'below'" class="layer-drop-line-bottom"></div>
+
+        <!-- Grip trascinamento -->
+        <svg class="shrink-0 text-slate-400 opacity-60 cursor-grab" width="8" height="12" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true">
+          <circle cx="3" cy="3" r="1.15"/><circle cx="7" cy="3" r="1.15"/>
+          <circle cx="3" cy="7" r="1.15"/><circle cx="7" cy="7" r="1.15"/>
+          <circle cx="3" cy="11" r="1.15"/><circle cx="7" cy="11" r="1.15"/>
+        </svg>
+
+        <!-- Se Gruppo: freccia collassa + icona cartella -->
+        <template x-if="node.kind === 'group'">
+          <div class="flex items-center gap-1 shrink-0" @click.stop>
+            <button type="button" @click="toggleGroupCollapse(node.groupId)"
+                    class="w-4 h-5 grid place-items-center text-[10px] text-slate-500 hover:text-slate-900"
+                    :aria-label="node.collapsed ? 'Espandi' : 'Comprimi'">
+              <span x-text="node.collapsed ? '▸' : '▾'"></span>
+            </button>
+            <div class="w-5 h-5 rounded-md bg-indigo-50 text-indigo-700 grid place-items-center shrink-0">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+          </div>
+        </template>
+
+        <!-- Se Elemento: anteprima tipo -->
+        <template x-if="node.kind === 'item'">
+          <div class="w-6 h-6 rounded-lg bg-slate-100 grid place-items-center shrink-0 text-[11px] font-bold text-slate-600 overflow-hidden">
+            <template x-if="node.it.type === 'text'"><span>T</span></template>
+            <template x-if="node.it.type === 'shape'"><span>▢</span></template>
+            <template x-if="node.it.type === 'emoji'"><span x-text="node.it.emoji || '⭐'"></span></template>
+            <template x-if="node.it.type === 'image'"><img :src="node.it.src" class="w-full h-full object-cover" alt=""></template>
+          </div>
+        </template>
+
+        <!-- Nome livello (doppio click per rinominare) -->
+        <div class="flex-1 min-w-0" @dblclick.stop="startLayerRename(node)">
+          <template x-if="editingLayerKey === node.key">
+            <input :id="'lyr-ren-' + node.key" type="text" x-model="editingLayerName"
+                   @click.stop
+                   @keydown.enter.prevent="commitLayerRename(node)"
+                   @keydown.escape.prevent="cancelLayerRename()"
+                   @blur="commitLayerRename(node)"
+                   class="w-full px-1.5 py-0.5 rounded border border-indigo-400 bg-white text-xs font-semibold text-slate-800 focus:outline-none">
+          </template>
+          <template x-if="editingLayerKey !== node.key">
+            <span class="block truncate font-semibold text-slate-700"
+                  :title="t('renameLayer')"
+                  x-text="node.kind === 'group' ? `${node.name} (${node.members.length})` : layerLabel(node.it)"></span>
+          </template>
+        </div>
+
+        <!-- Azioni livello -->
+        <div class="flex items-center gap-0.5 shrink-0" @click.stop>
+          <template x-if="node.kind === 'item' && node.depth === 1">
+            <button type="button" @click="extractFromGroup(node.it)"
+                    class="w-5 h-5 grid place-items-center rounded text-indigo-600 hover:bg-indigo-50"
+                    :title="t('extractLayer')" :aria-label="t('extractLayer')">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+            </button>
+          </template>
+          <button type="button" @click="startLayerRename(node)"
+                  class="w-5 h-5 grid place-items-center rounded text-slate-400 hover:bg-white hover:text-slate-700"
+                  :title="t('renameLayer')" :aria-label="t('renameLayer')">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          </button>
+          <button type="button" @click="node.kind === 'group' ? toggleGroupHidden(node.groupId) : toggleLayerHidden(node.it)"
+                  class="w-5 h-5 grid place-items-center rounded text-slate-500 hover:bg-white"
+                  :title="t('toggleVisibility')" :aria-label="t('toggleVisibility')">
+            <svg x-show="!(node.kind === 'group' ? node.allHidden : node.it.hidden)" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg x-show="node.kind === 'group' ? node.allHidden : node.it.hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+          <button type="button" @click="node.kind === 'group' ? toggleGroupLock(node.groupId) : toggleLayerLock(node.it)"
+                  class="w-5 h-5 grid place-items-center rounded hover:bg-white"
+                  :class="(node.kind === 'group' ? node.allLocked : node.it.locked) ? 'text-amber-600' : 'text-slate-400'"
+                  :title="(node.kind === 'group' ? node.allLocked : node.it.locked) ? t('unlock') : t('lock')"
+                  :aria-label="(node.kind === 'group' ? node.allLocked : node.it.locked) ? t('unlock') : t('lock')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path x-show="node.kind === 'group' ? node.allLocked : node.it.locked" d="M7 11V7a5 5 0 0 1 10 0v4"/><path x-show="!(node.kind === 'group' ? node.allLocked : node.it.locked)" d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          </button>
+          <template x-if="node.kind === 'group'">
+            <button type="button" @click="ungroupById(node.groupId)"
+                    class="w-5 h-5 grid place-items-center rounded text-slate-400 hover:bg-amber-50 hover:text-amber-700"
+                    :title="t('ungroup')" :aria-label="t('ungroup')">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </template>
+          <template x-if="node.kind === 'item'">
+            <button type="button" @click="deleteLayer(node.it)"
+                    class="w-5 h-5 grid place-items-center rounded text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                    :title="t('delete')" :aria-label="t('delete')">×</button>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- Area di rilascio root in fondo (per portare facilmente elementi fuori dalle cartelle) -->
+    <div x-show="items.length > 0"
+         @dragover.prevent.stop="onLayerDragOverRoot()"
+         @drop.prevent.stop="onLayerDropRoot()"
+         class="mt-1 flex-1 min-h-[28px] rounded-xl border border-dashed transition grid place-items-center px-2 py-1.5 text-[10px] font-semibold"
+         :class="(layerDropTarget && layerDropTarget.key === '__root__') ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : (layerDrag ? 'border-slate-300 text-slate-400' : 'border-transparent text-transparent')">
+      <span x-show="layerDrag" x-text="t('dropOutHint')"></span>
+    </div>
+  </div>
+
+  <!-- Barra inferiore azioni rapide selezione livelli -->
+  <div class="px-2.5 py-2 border-t border-slate-200/80 flex items-center justify-between gap-1.5 text-[11px] shrink-0">
+    <template x-if="selection.length > 0">
+      <div class="w-full flex items-center justify-between gap-1">
+        <span class="font-bold text-slate-600 truncate" x-text="selection.length + ' ' + t('selectedCount')"></span>
+        <div class="flex items-center gap-1 shrink-0">
+          <button x-show="selectedItems().some(i => i.groupId)" type="button" @click="extractSelectedFromGroup()"
+                  class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold"
+                  :title="t('extractLayer')" x-text="t('ungroup')"></button>
+          <button type="button" @click="deleteSel()"
+                  class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold"
+                  x-text="t('delete')"></button>
+        </div>
+      </div>
+    </template>
+    <template x-if="selection.length === 0">
+      <span class="text-[10px] text-slate-400 truncate" x-text="t('layersHint')"></span>
+    </template>
+  </div>
+
+  <!-- Maniglie di ridimensionamento finestra livelli (larghezza e altezza) -->
+  <div class="layers-resize-w" @pointerdown.stop="startLayersResize($event, 'w')" title="Ridimensiona larghezza"></div>
+  <template x-if="!layersDocked">
+    <div>
+      <div class="layers-resize-e" @pointerdown.stop="startLayersResize($event, 'e')" title="Ridimensiona larghezza"></div>
+      <div class="layers-resize-s" @pointerdown.stop="startLayersResize($event, 's')" title="Ridimensiona altezza"></div>
+      <div class="layers-resize-se" @pointerdown.stop="startLayersResize($event, 'se')" title="Ridimensiona"></div>
+    </div>
+  </template>
+</aside>
 
 <!-- Toast -->
 <div class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-1.5 pointer-events-none">
